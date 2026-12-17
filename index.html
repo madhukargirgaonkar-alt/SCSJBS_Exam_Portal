@@ -488,11 +488,29 @@
             .marksheet { border: 6px double #0284c7; box-shadow: none; }
         }
 
+        /* मोबाईलवरही बॅकग्राउंड थीम व चित्रे स्पष्ट दिसण्यासाठी */
         @media (max-width: 600px) {
-            .container { padding: 18px; }
+            body {
+                padding: 12px 10px;
+                background-size: 100% 100%, 100% 100%, 24px 24px, 24px 24px;
+            }
+            .container {
+                padding: 18px 14px;
+                background: linear-gradient(160deg, rgba(255, 255, 255, 0.76), rgba(240, 249, 255, 0.60));
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+            }
             .school-name { font-size: 20px; }
             .timer-top { font-size: 13.5px; }
-            .bg-decor { opacity: 0.45; }
+            .bg-decor {
+                opacity: 0.85;
+            }
+            .bg-decor svg {
+                width: 100%;
+                height: 100%;
+                transform: scale(1.15);
+                transform-origin: center center;
+            }
         }
     </style>
 </head>
@@ -501,7 +519,7 @@
 
 <!-- लाईट थीममधील संगणकाचे सुबक व आकर्षक बॅकग्राउंड डिझाईन (Offline Inline SVG) -->
 <div class="bg-decor" aria-hidden="true">
-    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
         <defs>
             <linearGradient id="softBlue" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#0284c7" stop-opacity="0.16"/>
@@ -629,7 +647,7 @@
 
 <div class="container">
     <div class="header-box" id="main-header">
-        <div class="tech-pill">💻 COMPUTER ONLINE EXAM PORTAL</div>
+        <div class="tech-pill">💻 SCSJBS COMPUTER ONLINE EXAM PORTAL</div>
         <img src="logo.png" alt="शाळेचा लोगो" class="school-logo" onerror="this.style.display='none'">
         <div class="org-name">संस्कृति संवर्धन मंडळ</div>
         <h1 class="school-name">श्री छत्रपती शिवाजी ज्युनिअर बेसिक स्कूल, सगरोळी</h1>
