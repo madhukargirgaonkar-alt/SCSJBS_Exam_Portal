@@ -2369,6 +2369,33 @@
         return `scsjbs_exam_${sClass}_${division}_roll_${rollNo}_${name.toLowerCase().replace(/\s+/g, '_')}`;
     }
 
+    // परीक्षा अपूर्ण राहिल्यास प्रगती सेव्ह करण्यासाठी
+    function getProgressKey(name, rollNo, sClass, division) {
+        return `scsjbs_prog_${sClass}_${division}_roll_${rollNo}_${name.toLowerCase().replace(/\s+/g, '_')}`;
+    }
+
+    function saveProgress() {
+        const name = document.getElementById("studentName").value.trim().replace(/\s+/g, " ");
+        const sClass = document.getElementById("studentClass").value;
+        const division = document.getElementById("studentDivision").value;
+        const rollNo = document.getElementById("studentRoll").value.trim();
+        if (!name || !sClass || !division || !rollNo) return;
+
+        const answers = {};
+        selectedQuestions.forEach((_, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            if (selected) answers[index] = parseInt(selected.value);
+        });
+
+        const progressData = {
+            questions: selectedQuestions,
+            answers: answers,
+            timeRemaining: timeRemaining
+        };
+
+        localStorage.setItem(getProgressKey(name, rollNo, sClass, division), JSON.stringify(progressData));
+    }
+
     async function startExam() {
         const name = document.getElementById("studentName").value.trim().replace(/\s+/g, " ");
         const sClass = document.getElementById("studentClass").value;
@@ -2384,12 +2411,19 @@
         startBtn.disabled = true;
         startBtn.innerText = "तपासत आहे, कृपया थांबा...";
 
+        let allowRetry = false;
+
         try {
             const checkUrl = `${GOOGLE_SHEET_URL}?name=${encodeURIComponent(name)}&studentClass=${encodeURIComponent(sClass)}&division=${encodeURIComponent(division)}&rollNo=${encodeURIComponent(rollNo)}`;
             const response = await fetch(checkUrl);
             const result = await response.json();
 
-            if (result.exists) {
+            if (result.allowRetry) {
+                allowRetry = true;
+                // Admin ने परवानगी दिल्यास जुनी लोकल नोंद साफ करणे
+                localStorage.removeItem(getStudentKey(name, rollNo, sClass, division));
+                localStorage.removeItem(getProgressKey(name, rollNo, sClass, division));
+            } else if (result.exists) {
                 alert(`${name} (${sClass} - तुकडी ${division}, हजेरी क्र. ${rollNo}), तुम्ही ही परीक्षा यापूर्वीच दिली आहे! कोणत्याही डिव्हाईसवरून पुन्हा परीक्षा देता येत नाही.`);
                 startBtn.disabled = false;
                 startBtn.innerText = "परीक्षा सुरू करा (Start Exam)";
@@ -2413,13 +2447,27 @@
         document.getElementById("quiz-screen").classList.remove("hidden");
         document.getElementById("student-display").innerText = `${name} | ${sClass}-${division} | ह.क्र. ${rollNo}`;
 
-        // २०० पैकी कोणतेही ३० प्रश्न रँडमली (Randomly) निवडण्यासाठी Fisher-Yates पद्धत
-        const shuffled = [...allQuestions];
-        for (let i = shuffled.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        // अपूर्ण राहिलेली परीक्षा परत सुरू (Auto-Save & Resume) करण्याची तपासणी
+        const progKey = getProgressKey(name, rollNo, sClass, division);
+        const savedProgress = !allowRetry ? localStorage.getItem(progKey) : null;
+        let restoredAnswers = {};
+
+        if (savedProgress) {
+            const data = JSON.parse(savedProgress);
+            selectedQuestions = data.questions;
+            restoredAnswers = data.answers || {};
+            timeRemaining = data.timeRemaining || (60 * 60);
+            alert(`${name}, तुमची अपूर्ण राहिलेली परीक्षा पुन्हा सुरू होत आहे. तुम्ही सोडवलेली उत्तरे जतन (Save) केलेली आहेत!`);
+        } else {
+            // २०० पैकी कोणतेही ३० प्रश्न रँडमली (Randomly) निवडण्यासाठी Fisher-Yates पद्धत
+            const shuffled = [...allQuestions];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            selectedQuestions = shuffled.slice(0, 30);
+            timeRemaining = 60 * 60;
         }
-        selectedQuestions = shuffled.slice(0, 30);
 
         const container = document.getElementById("questions-container");
         container.innerHTML = "";
@@ -2427,20 +2475,23 @@
             let html = `<div class="question-card" id="q-card-${index}">
                 <div class="q-text">${index + 1}. ${item.q} <span class="mandatory-star">*</span></div>`;
             item.opts.forEach((opt, i) => {
+                const isChecked = (restoredAnswers[index] === i) ? "checked" : "";
                 html += `<label class="option">
-                    <input type="radio" name="q${index}" value="${i}" onchange="clearHighlight(${index})"> ${opt}
+                    <input type="radio" name="q${index}" value="${i}" ${isChecked} onchange="clearHighlight(${index})"> ${opt}
                 </label>`;
             });
             html += `</div>`;
             container.innerHTML += html;
         });
 
+        saveProgress();
         startTimer();
     }
 
     function clearHighlight(index) {
         const card = document.getElementById(`q-card-${index}`);
         if (card) card.classList.remove("unanswered");
+        saveProgress(); // प्रत्येक उत्तर निवडल्यावर ऑटो-सेव्ह
     }
 
     function startTimer() {
@@ -2455,6 +2506,11 @@
 
             if (timeRemaining <= 300) {
                 timerBar.classList.add("timer-warning");
+            }
+
+            // दर १० सेकंदांनी वेळ सेव्ह करणे
+            if (timeRemaining % 10 === 0 && !examSubmitted) {
+                saveProgress();
             }
 
             if (timeRemaining <= 0) {
@@ -2523,6 +2579,7 @@
         const today = new Date().toLocaleDateString('mr-IN');
 
         localStorage.setItem(getStudentKey(name, rollNo, sClass, division), "completed");
+        localStorage.removeItem(getProgressKey(name, rollNo, sClass, division));
 
         document.getElementById("main-header").classList.add("hidden");
         document.getElementById("quiz-screen").classList.add("hidden");
