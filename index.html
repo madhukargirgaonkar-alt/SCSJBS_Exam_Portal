@@ -59,15 +59,6 @@
             color: #555;
             font-size: 14px;
         }
-        .form-row {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-        .form-group {
-            flex: 1;
-            min-width: 150px;
-        }
         label {
             display: block;
             font-weight: bold;
@@ -268,30 +259,24 @@
         <label for="studentName">विद्यार्थ्याचे पूर्ण नाव (Student Name):</label>
         <input type="text" id="studentName" placeholder="येथे तुमचे पूर्ण नाव लिहा (उदा. स्वत: चे नाव वडिलांचे नाव आडनाव)" required>
 
-                    <div class="form-group">
-                <label for="studentClass">वर्ग निवडा (Select Class):</label>
-                <select id="studentClass">
-                    <option value="">-- वर्ग निवडा --</option>
-                    <option value="Class 3">Class 3</option>
-                    <option value="Class 4">Class 4</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label for="studentDivision">तुकडी निवडा (Division):</label>
-                <select id="studentDivision">
-                    <option value="">-- तुकडी निवडा --</option>
-                    <option value="A">अ (A)</option>
-                    <option value="B">ब (B)</option>
-                    <option value="C">क (C)</option>
-                    <option value="D">ड (D)</option>
-                </select>
-            </div>
-<div class="form-row">
-            <div class="form-group">
-                <label for="studentRoll">हजेरी क्रमांक (Roll No.):</label>
-                <input type="number" id="studentRoll" placeholder="उदा. 15" min="1" required>
-            </div>
-        </div>
+        <label for="studentClass">वर्ग निवडा (Select Class):</label>
+        <select id="studentClass">
+            <option value="">-- वर्ग निवडा --</option>
+            <option value="Class 3">Class 3</option>
+            <option value="Class 4">Class 4</option>
+        </select>
+
+        <label for="studentDivision">तुकडी निवडा (Division):</label>
+        <select id="studentDivision">
+            <option value="">-- तुकडी निवडा --</option>
+            <option value="A">अ (A)</option>
+            <option value="B">ब (B)</option>
+            <option value="C">क (C)</option>
+            <option value="D">ड (D)</option>
+        </select>
+
+        <label for="studentRoll">हजेरी क्रमांक (Roll No.):</label>
+        <input type="number" id="studentRoll" placeholder="उदा. 15" min="1" required>
 
         <button class="btn" onclick="startExam()">परीक्षा सुरू करा (Start Exam)</button>
     </div>
@@ -318,12 +303,12 @@
                     <td id="ms-name"></td>
                 </tr>
                 <tr>
-                    <th>हजेरी क्रमांक (Roll No.)</th>
-                    <td id="ms-roll"></td>
-                </tr>
-                <tr>
                     <th>इयत्ता व तुकडी</th>
                     <td id="ms-class-div"></td>
+                </tr>
+                <tr>
+                    <th>हजेरी क्रमांक (Roll No.)</th>
+                    <td id="ms-roll"></td>
                 </tr>
                 <tr>
                     <th>परीक्षेची तारीख</th>
@@ -391,26 +376,26 @@
 
     async function startExam() {
         const name = document.getElementById("studentName").value.trim().replace(/\s+/g, " ");
-        const rollNo = document.getElementById("studentRoll").value.trim();
         const sClass = document.getElementById("studentClass").value;
         const division = document.getElementById("studentDivision").value;
+        const rollNo = document.getElementById("studentRoll").value.trim();
 
         if (!name) { alert("कृपया विद्यार्थ्याचे पूर्ण नाव टाका!"); return; }
-        if (!rollNo) { alert("कृपया हजेरी क्रमांक (Roll No.) टाका!"); return; }
         if (!sClass) { alert("कृपया वर्ग निवडा!"); return; }
         if (!division) { alert("कृपया तुकडी (A, B, C किंवा D) निवडा!"); return; }
+        if (!rollNo) { alert("कृपया हजेरी क्रमांक (Roll No.) टाका!"); return; }
 
         const startBtn = document.querySelector("#start-screen .btn");
         startBtn.disabled = true;
         startBtn.innerText = "तपासत आहे, कृपया थांबा...";
 
         try {
-            const checkUrl = `${GOOGLE_SHEET_URL}?name=${encodeURIComponent(name)}&rollNo=${encodeURIComponent(rollNo)}&studentClass=${encodeURIComponent(sClass)}&division=${encodeURIComponent(division)}`;
+            const checkUrl = `${GOOGLE_SHEET_URL}?name=${encodeURIComponent(name)}&studentClass=${encodeURIComponent(sClass)}&division=${encodeURIComponent(division)}&rollNo=${encodeURIComponent(rollNo)}`;
             const response = await fetch(checkUrl);
             const result = await response.json();
 
             if (result.exists) {
-                alert(`${name} (हजेरी क्र. ${rollNo}, ${sClass} - तुकडी ${division}), तुम्ही ही परीक्षा यापूर्वीच दिली आहे! कोणत्याही डिव्हाईसवरून पुन्हा परीक्षा देता येत नाही.`);
+                alert(`${name} (${sClass} - तुकडी ${division}, हजेरी क्र. ${rollNo}), तुम्ही ही परीक्षा यापूर्वीच दिली आहे! कोणत्याही डिव्हाईसवरून पुन्हा परीक्षा देता येत नाही.`);
                 startBtn.disabled = false;
                 startBtn.innerText = "परीक्षा सुरू करा (Start Exam)";
                 return;
@@ -419,7 +404,7 @@
             console.error("Check Error:", err);
             const studentKey = getStudentKey(name, rollNo, sClass, division);
             if (localStorage.getItem(studentKey) === "completed") {
-                alert(`${name} (हजेरी क्र. ${rollNo}, ${sClass} - तुकडी ${division}), तुम्ही ही परीक्षा यापूर्वीच दिली आहे!`);
+                alert(`${name} (${sClass} - तुकडी ${division}, हजेरी क्र. ${rollNo}), तुम्ही ही परीक्षा यापूर्वीच दिली आहे!`);
                 startBtn.disabled = false;
                 startBtn.innerText = "परीक्षा सुरू करा (Start Exam)";
                 return;
@@ -431,7 +416,7 @@
 
         document.getElementById("start-screen").classList.add("hidden");
         document.getElementById("quiz-screen").classList.remove("hidden");
-        document.getElementById("student-display").innerText = `${name} | ह.क्र. ${rollNo} | ${sClass}-${division}`;
+        document.getElementById("student-display").innerText = `${name} | ${sClass}-${division} | ह.क्र. ${rollNo}`;
 
         const shuffled = [...allQuestions].sort(() => 0.5 - Math.random());
         selectedQuestions = shuffled.slice(0, 30);
@@ -532,9 +517,9 @@
         else if (percent >= 35) grade = "C (समाधानकारक)";
 
         const name = document.getElementById("studentName").value.trim().replace(/\s+/g, " ");
-        const rollNo = document.getElementById("studentRoll").value.trim();
         const sClass = document.getElementById("studentClass").value;
         const division = document.getElementById("studentDivision").value;
+        const rollNo = document.getElementById("studentRoll").value.trim();
         const today = new Date().toLocaleDateString('mr-IN');
 
         localStorage.setItem(getStudentKey(name, rollNo, sClass, division), "completed");
@@ -544,8 +529,8 @@
         document.getElementById("result-screen").classList.remove("hidden");
 
         document.getElementById("ms-name").innerText = name;
-        document.getElementById("ms-roll").innerText = rollNo;
         document.getElementById("ms-class-div").innerText = `${sClass} | तुकडी ${division}`;
+        document.getElementById("ms-roll").innerText = rollNo;
         document.getElementById("ms-date").innerText = today;
         document.getElementById("ms-date-sign").innerText = today;
         document.getElementById("ms-total").innerText = total;
@@ -571,9 +556,9 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
                 name: name,
-                rollNo: rollNo,
                 studentClass: sClass,
                 division: division,
+                rollNo: rollNo,
                 total: total,
                 score: score,
                 percent: percent,
