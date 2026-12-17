@@ -2835,7 +2835,7 @@
 
             if (result.allowRetry) {
                 allowRetry = true;
-                // Admin ने परवानगी दिल्यास जुनी लोकल नोंद साफ करणे
+                // Admin ने ALLOW परवानगी दिल्यास जुनी लोकल नोंद साफ करणे
                 localStorage.removeItem(getStudentKey(name, rollNo, sClass, division));
                 localStorage.removeItem(getProgressKey(name, rollNo, sClass, division));
             } else if (result.exists) {
@@ -2843,6 +2843,10 @@
                 startBtn.disabled = false;
                 startBtn.innerText = "परीक्षा सुरू करा (Start Exam)";
                 return;
+            } else {
+                // Google Sheet मधून डेटा डिलीट केलेला असल्यास जुना लोकल डेटा साफ करून फ्रेश परीक्षा देणे
+                localStorage.removeItem(getStudentKey(name, rollNo, sClass, division));
+                localStorage.removeItem(getProgressKey(name, rollNo, sClass, division));
             }
         } catch (err) {
             console.error("Check Error:", err);
