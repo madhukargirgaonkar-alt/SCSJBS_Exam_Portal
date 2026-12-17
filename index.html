@@ -2485,6 +2485,24 @@
         });
 
         saveProgress();
+        // परीक्षा सुरू होताच Google Sheet वर 'IN PROGRESS (अपूर्ण)' नोंद करणे
+        fetch(GOOGLE_SHEET_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                name: name,
+                studentClass: sClass,
+                division: division,
+                rollNo: rollNo,
+                total: 30,
+                score: "-",
+                percent: "-",
+                grade: "-",
+                status: "IN PROGRESS (अपूर्ण)"
+            })
+        }).catch(err => console.error("Start Log Error:", err));
+
         startTimer();
     }
 
