@@ -6,16 +6,19 @@
     <title>संगणक ऑनलाइन परीक्षा - श्री छत्रपती शिवाजी ज्युनिअर बेसिक स्कूल, सगरोळी</title>
     <style>
         :root {
-            --bg-dark: #060b19;
-            --bg-card: rgba(15, 23, 42, 0.88);
-            --bg-input: rgba(30, 41, 59, 0.9);
-            --cyan: #00e5ff;
-            --blue: #2979ff;
-            --emerald: #00e676;
-            --danger: #ff1744;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --border-glow: rgba(0, 229, 255, 0.35);
+            --bg-light: #f0f6ff;
+            --bg-card: rgba(255, 255, 255, 0.94);
+            --bg-input: #f8fbff;
+            --primary: #0284c7;      /* Bright Tech Blue */
+            --primary-dark: #0369a1;
+            --accent: #06b6d4;       /* Crisp Cyan */
+            --indigo: #4f46e5;
+            --emerald: #059669;
+            --danger: #e11d48;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-light: #cbd5e1;
+            --border-tech: rgba(2, 132, 199, 0.25);
         }
 
         * {
@@ -24,13 +27,14 @@
 
         body {
             font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            background-color: var(--bg-dark);
-            background-image: 
-                radial-gradient(circle at 15% 20%, rgba(41, 121, 255, 0.18), transparent 35%),
-                radial-gradient(circle at 85% 80%, rgba(0, 229, 255, 0.15), transparent 35%),
-                linear-gradient(rgba(0, 229, 255, 0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 229, 255, 0.04) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+            background-color: var(--bg-light);
+            /* Bright modern computer circuit / blueprint grid background */
+            background-image:
+                radial-gradient(circle at 12% 15%, rgba(6, 182, 212, 0.16), transparent 40%),
+                radial-gradient(circle at 88% 85%, rgba(79, 70, 229, 0.12), transparent 40%),
+                linear-gradient(rgba(2, 132, 199, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(2, 132, 199, 0.06) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 34px 34px, 34px 34px;
             margin: 0;
             padding: 20px 14px;
             color: var(--text-main);
@@ -41,44 +45,44 @@
             max-width: 820px;
             margin: auto;
             background: var(--bg-card);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            padding: 28px;
-            border-radius: 20px;
-            border: 1px solid var(--border-glow);
-            box-shadow: 0 0 35px rgba(0, 229, 255, 0.12), 0 20px 40px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 30px;
+            border-radius: 22px;
+            border: 1px solid var(--border-tech);
+            box-shadow: 0 18px 45px rgba(2, 132, 199, 0.12), 0 4px 12px rgba(15, 23, 42, 0.05);
             position: relative;
             overflow: hidden;
         }
 
-        /* Top cyber accent bar */
+        /* Top bright tech accent strip */
         .container::before {
             content: "";
             position: absolute;
             top: 0;
             left: 0;
             right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, var(--blue), var(--cyan), var(--emerald));
+            height: 6px;
+            background: linear-gradient(90deg, var(--indigo), var(--primary), var(--accent), var(--emerald));
         }
 
         .header-box {
             text-align: center;
-            border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+            border-bottom: 2px solid #e2e8f0;
             padding-bottom: 18px;
             margin-bottom: 24px;
         }
 
         .tech-pill {
             display: inline-block;
-            font-size: 11px;
+            font-size: 11.5px;
             font-weight: 700;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.4px;
             text-transform: uppercase;
-            color: var(--cyan);
-            background: rgba(0, 229, 255, 0.1);
-            border: 1px solid rgba(0, 229, 255, 0.35);
-            padding: 4px 14px;
+            color: var(--primary-dark);
+            background: #e0f2fe;
+            border: 1px solid #7dd3fc;
+            padding: 5px 15px;
             border-radius: 999px;
             margin-bottom: 12px;
         }
@@ -90,33 +94,32 @@
             margin: 0 auto 10px auto;
             display: block;
             border-radius: 50%;
-            border: 2px solid var(--cyan);
+            border: 3px solid var(--primary);
             padding: 4px;
             background: #ffffff;
-            box-shadow: 0 0 20px rgba(0, 229, 255, 0.35);
+            box-shadow: 0 6px 18px rgba(2, 132, 199, 0.2);
         }
 
         .org-name {
-            color: #7dd3fc;
-            font-size: 15px;
-            font-weight: 600;
+            color: #0369a1;
+            font-size: 15.5px;
+            font-weight: 700;
             margin-bottom: 4px;
-            letter-spacing: 0.6px;
+            letter-spacing: 0.4px;
         }
 
         .school-name {
-            color: #ffffff;
+            color: #0f172a;
             font-size: 24px;
             font-weight: 800;
-            margin: 0 0 10px 0;
-            text-shadow: 0 2px 10px rgba(0, 229, 255, 0.25);
+            margin: 0 0 8px 0;
         }
 
         .exam-title {
-            color: var(--cyan);
+            color: var(--indigo);
             font-size: 18px;
             font-weight: 700;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
         }
 
         .meta-badges {
@@ -128,19 +131,19 @@
         }
 
         .meta-badge {
-            background: rgba(30, 41, 59, 0.9);
-            border: 1px solid rgba(0, 229, 255, 0.25);
-            color: #e2e8f0;
-            font-size: 12.5px;
-            padding: 5px 12px;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            color: #1e293b;
+            font-size: 13px;
+            padding: 6px 13px;
             border-radius: 8px;
             font-weight: 600;
         }
 
         label {
             display: block;
-            font-weight: 600;
-            color: #bae6fd;
+            font-weight: 700;
+            color: #1e293b;
             margin-bottom: 6px;
             font-size: 14.5px;
         }
@@ -149,43 +152,38 @@
             width: 100%;
             padding: 13px 15px;
             margin-bottom: 18px;
-            border: 1px solid rgba(148, 163, 184, 0.35);
+            border: 2px solid #cbd5e1;
             border-radius: 10px;
             font-size: 15.5px;
             background-color: var(--bg-input);
-            color: #ffffff;
-            transition: all 0.25s ease;
+            color: var(--text-main);
+            transition: all 0.2s ease;
         }
 
         input[type="text"]::placeholder, input[type="number"]::placeholder {
-            color: #64748b;
+            color: #94a3b8;
         }
 
         input[type="text"]:focus, input[type="number"]:focus, select:focus {
-            border-color: var(--cyan);
+            border-color: var(--primary);
             outline: none;
-            box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.2);
-            background-color: #0f172a;
+            box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.14);
+            background-color: #ffffff;
         }
 
-        select option {
-            background-color: #0f172a;
-            color: #f8fafc;
-        }
-
-        /* Sticky HUD Timer & Progress Bar */
+        /* Sticky Bright Tech Timer & Progress Bar */
         .timer-bar {
             position: sticky;
             top: 10px;
             z-index: 100;
-            background: rgba(15, 23, 42, 0.95);
+            background: rgba(255, 255, 255, 0.96);
             backdrop-filter: blur(10px);
-            color: #ffffff;
-            padding: 12px 18px;
+            color: var(--text-main);
+            padding: 13px 18px;
             border-radius: 12px;
-            border: 1px solid var(--cyan);
-            margin-bottom: 20px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45), 0 0 15px rgba(0, 229, 255, 0.15);
+            border: 2px solid var(--primary);
+            margin-bottom: 22px;
+            box-shadow: 0 8px 24px rgba(2, 132, 199, 0.15);
         }
 
         .timer-top {
@@ -199,23 +197,23 @@
         }
 
         #timer-display {
-            color: var(--cyan);
+            color: var(--primary-dark);
             font-family: 'Consolas', 'Courier New', monospace;
             font-size: 17px;
-            background: rgba(0, 229, 255, 0.1);
-            padding: 3px 10px;
-            border-radius: 6px;
-            border: 1px solid rgba(0, 229, 255, 0.35);
+            background: #e0f2fe;
+            padding: 4px 12px;
+            border-radius: 8px;
+            border: 1px solid #7dd3fc;
         }
 
         .timer-warning {
             border-color: var(--danger) !important;
-            box-shadow: 0 0 20px rgba(255, 23, 68, 0.45) !important;
+            box-shadow: 0 8px 24px rgba(225, 29, 72, 0.25) !important;
         }
         .timer-warning #timer-display {
-            color: #ff8a80 !important;
-            background: rgba(255, 23, 68, 0.2) !important;
-            border-color: var(--danger) !important;
+            color: #be123c !important;
+            background: #ffe4e6 !important;
+            border-color: #fda4af !important;
             animation: pulse 1s infinite;
         }
 
@@ -228,135 +226,137 @@
             margin-top: 10px;
         }
         .progress-label {
-            font-size: 12px;
+            font-size: 12.5px;
             color: var(--text-muted);
-            margin-bottom: 4px;
+            font-weight: 600;
+            margin-bottom: 5px;
             display: flex;
             justify-content: space-between;
         }
         .progress-track {
             width: 100%;
-            height: 7px;
-            background: rgba(148, 163, 184, 0.2);
+            height: 8px;
+            background: #e2e8f0;
             border-radius: 999px;
             overflow: hidden;
         }
         .progress-fill {
             height: 100%;
             width: 0%;
-            background: linear-gradient(90deg, var(--blue), var(--cyan), var(--emerald));
+            background: linear-gradient(90deg, var(--indigo), var(--primary), var(--accent), var(--emerald));
             border-radius: 999px;
             transition: width 0.3s ease;
         }
 
-        /* Modern Buttons */
+        /* Bright Modern Buttons */
         .btn {
-            background: linear-gradient(135deg, #0284c7, #00bcd4);
-            color: #060b19;
+            background: linear-gradient(135deg, var(--indigo), var(--primary));
+            color: #ffffff;
             padding: 14px 22px;
             border: none;
             border-radius: 10px;
             cursor: pointer;
             font-size: 16.5px;
             width: 100%;
-            font-weight: 800;
+            font-weight: 700;
             letter-spacing: 0.3px;
-            transition: all 0.25s ease;
+            transition: all 0.2s ease;
             margin-top: 10px;
-            box-shadow: 0 4px 18px rgba(0, 229, 255, 0.3);
+            box-shadow: 0 6px 18px rgba(2, 132, 199, 0.28);
         }
         .btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 24px rgba(0, 229, 255, 0.5);
-            filter: brightness(1.08);
+            box-shadow: 0 8px 24px rgba(2, 132, 199, 0.4);
+            filter: brightness(1.06);
         }
         .btn:disabled {
-            background: #475569;
-            color: #cbd5e1;
+            background: #94a3b8;
+            color: #f8fafc;
             cursor: not-allowed;
             transform: none;
             box-shadow: none;
         }
         .btn-print {
-            background: linear-gradient(135deg, #2563eb, #38bdf8);
-            color: #fff;
+            background: linear-gradient(135deg, #0284c7, #06b6d4);
         }
         .btn-restart {
-            background: linear-gradient(135deg, #059669, #34d399);
-            color: #060b19;
+            background: linear-gradient(135deg, #059669, #10b981);
         }
 
-        /* Question Cards */
+        /* Bright Question Cards */
         .question-card {
-            background: rgba(30, 41, 59, 0.72);
-            padding: 18px;
-            border: 1px solid rgba(148, 163, 184, 0.2);
-            border-left: 4px solid var(--cyan);
+            background: #ffffff;
+            padding: 18px 20px;
+            border: 1px solid #e2e8f0;
+            border-left: 5px solid var(--primary);
             margin-bottom: 18px;
             border-radius: 12px;
-            transition: all 0.25s ease;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+            transition: all 0.2s ease;
         }
         .question-card:hover {
-            border-color: rgba(0, 229, 255, 0.45);
+            border-color: #7dd3fc;
+            box-shadow: 0 6px 18px rgba(2, 132, 199, 0.1);
         }
         .question-card.unanswered {
-            border-color: var(--danger);
+            border-color: #fda4af;
             border-left: 5px solid var(--danger);
-            background: rgba(255, 23, 68, 0.12);
-            box-shadow: 0 0 15px rgba(255, 23, 68, 0.2);
+            background: #fff1f2;
+            box-shadow: 0 4px 14px rgba(225, 29, 72, 0.12);
         }
         .q-text {
             font-weight: 700;
             font-size: 16.5px;
             margin-bottom: 14px;
-            color: #f1f5f9;
+            color: #0f172a;
             line-height: 1.5;
         }
         .mandatory-star {
-            color: #ff5252;
+            color: var(--danger);
             font-weight: bold;
         }
         .option {
             display: flex;
             align-items: center;
             gap: 10px;
-            background: rgba(15, 23, 42, 0.75);
+            background: #f8fafc;
             padding: 11px 14px;
             margin: 8px 0;
-            border: 1px solid rgba(148, 163, 184, 0.25);
+            border: 1.5px solid #e2e8f0;
             border-radius: 8px;
             cursor: pointer;
-            color: #e2e8f0;
+            color: #1e293b;
             font-size: 15px;
+            font-weight: 500;
             transition: all 0.2s ease;
         }
         .option:hover {
-            background: rgba(0, 229, 255, 0.12);
-            border-color: var(--cyan);
-            color: #ffffff;
+            background: #e0f2fe;
+            border-color: var(--primary);
+            color: #0f172a;
         }
         .option input[type="radio"] {
-            accent-color: var(--cyan);
+            accent-color: var(--primary);
             width: 17px;
             height: 17px;
             cursor: pointer;
         }
 
-        /* Marksheet (Light crisp certificate for clean printing!) */
+        /* Marksheet (Crisp Certificate Style) */
         .marksheet {
-            border: 6px double #00695c;
+            border: 6px double #0284c7;
             border-radius: 14px;
             padding: 26px;
-            background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%);
+            background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
             color: #0f172a;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 10px 28px rgba(2, 132, 199, 0.12);
             text-align: center;
         }
-        .marksheet .org-name { color: #004d40; }
-        .marksheet .school-name { color: #00695c; text-shadow: none; }
+        .marksheet .org-name { color: #0369a1; }
+        .marksheet .school-name { color: #0f172a; }
         .ms-badge {
             display: inline-block;
-            background: #00695c;
+            background: linear-gradient(90deg, var(--indigo), var(--primary));
             color: #fff;
             padding: 6px 20px;
             border-radius: 20px;
@@ -371,15 +371,15 @@
             background: #fff;
         }
         .ms-table th, .ms-table td {
-            border: 1px solid #80cbc4;
+            border: 1px solid #bae6fd;
             padding: 10px 14px;
             font-size: 15.5px;
             text-align: left;
             color: #0f172a;
         }
         .ms-table th {
-            background-color: #e0f2f1;
-            color: #004d40;
+            background-color: #e0f2fe;
+            color: #0369a1;
             width: 45%;
         }
         .ms-status-box {
@@ -390,14 +390,14 @@
             font-weight: bold;
         }
         .pass-box {
-            background: #e8f5e9;
-            color: #2e7d32;
-            border: 2px solid #2e7d32;
+            background: #ecfdf5;
+            color: #047857;
+            border: 2px solid #10b981;
         }
         .fail-box {
-            background: #ffebee;
-            color: #c62828;
-            border: 2px solid #c62828;
+            background: #fff1f2;
+            color: #be123c;
+            border: 2px solid #e11d48;
         }
         .ms-footer {
             display: flex;
@@ -423,18 +423,18 @@
             text-align: right;
             margin-top: 26px;
             padding-top: 12px;
-            border-top: 1px solid rgba(148, 163, 184, 0.15);
+            border-top: 1px solid #e2e8f0;
             font-size: 12.5px;
-            color: var(--text-muted);
+            color: #64748b;
             font-weight: 600;
             letter-spacing: 0.3px;
         }
 
         @media print {
-            body { background: #fff !important; padding: 0; color: #000; }
+            body { background: #fff !important; padding: 0; }
             .container { box-shadow: none; padding: 0; max-width: 100%; border: none; background: #fff; }
             .container::before, .header-box, .btn-group, .footer { display: none !important; }
-            .marksheet { border: 6px double #00695c; box-shadow: none; }
+            .marksheet { border: 6px double #0284c7; box-shadow: none; }
         }
 
         @media (max-width: 600px) {
@@ -448,7 +448,7 @@
 
 <div class="container">
     <div class="header-box" id="main-header">
-        <div class="tech-pill">💻 COMPUTER EXAM PORTAL • LIVE</div>
+        <div class="tech-pill">💻 COMPUTER EXAM PORTAL • ONLINE</div>
         <img src="logo.png" alt="शाळेचा लोगो" class="school-logo" onerror="this.style.display='none'">
         <div class="org-name">संस्कृति संवर्धन मंडळ</div>
         <h1 class="school-name">श्री छत्रपती शिवाजी ज्युनिअर बेसिक स्कूल, सगरोळी</h1>
@@ -456,7 +456,8 @@
         <div class="meta-badges">
             <span class="meta-badge">🎯 एकूण गुण: ३०</span>
             <span class="meta-badge">⏱️ वेळ: ६० मिनिटे</span>
-            <span class="meta-badge">✅ सर्व प्रश्न सोडविणे अनिवार्य आहे.</span>
+            <span class="meta-badge">✅ सर्व प्रश्न अनिवार्य</span>
+            <span class="meta-badge">🔒 एकदाच परीक्षा</span>
         </div>
     </div>
 
@@ -536,7 +537,7 @@
                 </tr>
                 <tr>
                     <th>बरोबर उत्तरे (मिळालेले गुण)</th>
-                    <td id="ms-score" style="font-weight: bold; color: #004d40;"></td>
+                    <td id="ms-score" style="font-weight: bold; color: #0369a1;"></td>
                 </tr>
                 <tr>
                     <th>चुकीची उत्तरे</th>
