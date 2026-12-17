@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>संगणक ऑनलाइन परीक्षा - श्री छत्रपती शिवाजी ज्युनिअर बेसिक स्कूल, सगरोळी</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e0f7fa, #80deea);
+            margin: 0;
+            padding: 15px;
+            color: #333;
+        }
+        .container {
+            max-width: 780px;
+            margin: auto;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        .header-box {
+            text-align: center;
+            border-bottom: 2px solid #b2dfdb;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+        .school-logo {
+            width: 85px;
+            height: 85px;
+            object-fit: contain;
+            margin-bottom: 8px;
+            border-radius: 50%;
+            border: 2px solid #00695c;
+            padding: 3px;
+            background: #fff;
+        }
+        .org-name {
+            color: #004d40;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 4px;
+            letter-spacing: 0.5px;
+        }
+        .school-name {
+            color: #00695c;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0 0 8px 0;
+        }
+        .exam-title {
+            color: #2e7d32;
+            font-size: 17px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+        .subtitle {
+            color: #555;
+            font-size: 14px;
+        }
+        .form-row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .form-group {
+            flex: 1;
+            min-width: 180px;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            color: #004d40;
+            margin-bottom: 4px;
+        }
+        input[type="text"], select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 2px solid #b2dfdb;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+            background-color: #fafafa;
+        }
+        input[type="text"]:focus, select:focus {
+            border-color: #00796b;
+            outline: none;
+            background-color: #fff;
+        }
+        .timer-bar {
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+            background: #004d40;
+            color: #ffffff;
+            padding: 12px 18px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 16px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .timer-warning {
+            background: #c62828 !important;
+        }
+        .btn {
+            background-color: #00796b;
+            color: white;
+            padding: 13px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 17px;
+            width: 100%;
+            font-weight: bold;
+            transition: 0.3s;
+            margin-top: 8px;
+        }
+        .btn:hover { background-color: #004d40; }
+        .btn-print { background-color: #1565c0; }
+        .btn-print:hover { background-color: #0d47a1; }
+        .btn-restart { background-color: #558b2f; }
+        .btn-restart:hover { background-color: #33691e; }
+
+        .question-card {
+            background: #f9fbe7;
+            padding: 15px;
+            border-left: 5px solid #00796b;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+        .q-text {
+            font-weight: bold;
+            font-size: 17px;
+            margin-bottom: 12px;
+            color: #1b5e20;
+        }
+        .option {
+            display: block;
+            background: #fff;
+            padding: 10px;
+            margin: 6px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .option:hover { background: #e0f2f1; }
+
+        /* आकर्षक गुणपत्रक (Marksheet) डिझाइन */
+        .marksheet {
+            border: 6px double #00695c;
+            border-radius: 12px;
+            padding: 25px;
+            background: linear-gradient(180deg, #ffffff 0%, #f1f8e9 100%);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .ms-badge {
+            display: inline-block;
+            background: #00695c;
+            color: #fff;
+            padding: 6px 20px;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: bold;
+            margin: 10px 0 18px 0;
+            letter-spacing: 0.5px;
+        }
+        .ms-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0 20px 0;
+            background: #fff;
+        }
+        .ms-table th, .ms-table td {
+            border: 1px solid #80cbc4;
+            padding: 10px 14px;
+            font-size: 16px;
+            text-align: left;
+        }
+        .ms-table th {
+            background-color: #e0f2f1;
+            color: #004d40;
+            width: 45%;
+        }
+        .ms-status-box {
+            padding: 14px;
+            border-radius: 10px;
+            margin-top: 15px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .pass-box {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border: 2px solid #2e7d32;
+        }
+        .fail-box {
+            background: #ffebee;
+            color: #c62828;
+            border: 2px solid #c62828;
+        }
+        .ms-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 10px;
+            font-size: 14px;
+            color: #333;
+            font-weight: bold;
+        }
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .btn-group .btn {
+            flex: 1;
+            min-width: 180px;
+        }
+        .hidden { display: none; }
+        .footer {
+            text-align: right;
+            margin-top: 25px;
+            font-size: 12px;
+            color: #666;
+            font-weight: bold;
+        }
+
+        /* प्रिंट करताना फक्त गुणपत्रक व्यवस्थित यावे म्हणून */
+        @media print {
+            body { background: #fff; padding: 0; }
+            .container { box-shadow: none; padding: 0; max-width: 100%; }
+            .header-box, .btn-group, .footer { display: none !important; }
+            .marksheet { border: 6px double #00695c; box-shadow: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- मुख्य हेडर (लॉगिन व प्रश्न स्क्रीनसाठी) -->
+    <div class="header-box" id="main-header">
+        <!-- तुमच्या लोगोच्या फाईलचे नाव logo.png ठेवा -->
+        <img src="logo.png" alt="शाळेचा लोगो" class="school-logo" onerror="this.style.display='none'">
+        <div class="org-name">संस्कृति संवर्धन मंडळ</div>
+        <h1 class="school-name">श्री छत्रपती शिवाजी ज्युनिअर बेसिक स्कूल, सगरोळी</h1>
+        <div class="exam-title">संगणक ऑनलाइन परीक्षा डिसेंबर २०२६</div>
+        <div class="subtitle">एकूण गुण: ३० | वेळ: ६० मिनिटे (१ तास) | प्रति प्रश्न: १ गुण</div>
+    </div>
+
+    <!-- लॉगिन स्क्रीन -->
+    <div id="start-screen">
+        <label for="studentName">विद्यार्थ्याचे पूर्ण नाव (Student Name):</label>
+        <input type="text" id="studentName" placeholder="येथे तुमचे पूर्ण नाव लिहा (उदा. स्वत: चे नाव वडिलांचे नाव आडनाव)" required>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="studentClass">वर्ग निवडा (Select Class):</label>
+                <select id="studentClass">
+                    <option value="">-- वर्ग निवडा --</option>
+                    <option value="Class 3">Class 3</option>
+                    <option value="Class 4">Class 4</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="studentDivision">तुकडी निवडा (Division):</label>
+                <select id="studentDivision">
+                    <option value="">-- तुकडी निवडा --</option>
+                    <option value="A">अ (A)</option>
+                    <option value="B">ब (B)</option>
+                    <option value="C">क (C)</option>
+                    <option value="D">ड (D)</option>
+                </select>
+            </div>
+        </div>
+
+        <button class="btn" onclick="startExam()">परीक्षा सुरू करा (Start Exam)</button>
+    </div>
+
+    <!-- प्रश्न स्क्रीन -->
+    <div id="quiz-screen" class="hidden">
+        <div class="timer-bar" id="timer-bar">
+            <span id="student-display"></span>
+            <span id="timer-display">वेळ शिल्लक: 60:00</span>
+        </div>
+        <div id="questions-container"></div>
+        <button class="btn" onclick="submitExam()">परीक्षा सबमिट करा (Submit Exam)</button>
+    </div>
+
+    <!-- आकर्षक गुणपत्रक स्क्रीन -->
+    <div id="result-screen" class="hidden">
+        <div class="marksheet">
+            <img src="logo.png" alt="शाळेचा लोगो" class="school-logo" onerror="this.style.display='none'">
+            <div class="org-name">संस्कृति संवर्धन मंडळ</div>
+            <div class="school-name" style="font-size: 22px;">श्री छत्रपती शिवाजी ज्युनिअर बेसिक स्कूल, सगरोळी</div>
+            <div class="ms-badge">संगणक ऑनलाईन परीक्षा डिसेंबर २०२६ - गुणपत्रक (Marksheet)</div>
+
+            <table class="ms-table">
+                <tr>
+                    <th>विद्यार्थ्याचे नाव</th>
+                    <td id="ms-name"></td>
+                </tr>
+                <tr>
+                    <th>इयत्ता व तुकडी</th>
+                    <td id="ms-class-div"></td>
+                </tr>
+                <tr>
+                    <th>परीक्षेची तारीख</th>
+                    <td id="ms-date"></td>
+                </tr>
+                <tr>
+                    <th>एकूण गुण</th>
+                    <td id="ms-total"></td>
+                </tr>
+                <tr>
+                    <th>बरोबर उत्तरे (मिळालेले गुण)</th>
+                    <td id="ms-score" style="font-weight: bold; color: #004d40;"></td>
+                </tr>
+                <tr>
+                    <th>चुकीची / न सोडवलेली उत्तरे</th>
+                    <td id="ms-wrong"></td>
+                </tr>
+                <tr>
+                    <th>टक्केवारी (Percentage)</th>
+                    <td id="ms-percent" style="font-weight: bold;"></td>
+                </tr>
+                <tr>
+                    <th>श्रेणी (Grade)</th>
+                    <td id="ms-grade" style="font-weight: bold;"></td>
+                </tr>
+            </table>
+
+            <div id="ms-status" class="ms-status-box"></div>
+
+            <div class="ms-footer">
+                <span>दिनांक: <span id="ms-date-sign"></span></span>
+                <span>संगणक शिक्षक / मुख्याध्यापक स्वाक्षरी</span>
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn btn-print" onclick="window.print()">गुणपत्रक प्रिंट / PDF सेव्ह करा</button>
+            <button class="btn btn-restart" onclick="location.reload()">पुन्हा परीक्षा द्या</button>
+        </div>
+    </div>
+
+    <div class="footer">Created by Madhukar Girgaonkar</div>
+</div>
+
+<script>
+    // तुमची Google Apps Script Web App URL
+    const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbyUKGdBTeAEOsBpUfgnt9AnFhcb76WoC2R66Sa-WBEn78cXBhdAOuWQZqmLHiWe2n4D/exec";
+
+    // येथे तुम्ही तुमचे सर्व २०० प्रश्न जोडू शकता (नमुन्यासाठी ५ प्रश्न दिले आहेत)
+    const allQuestions = [
+        { q: "संगणकाचा मेंदू (Brain of Computer) कोणाला म्हणतात?", opts: ["मॉनिटर (Monitor)", "सीपीयू (CPU)", "माऊस (Mouse)", "कीबोर्ड (Keyboard)"], ans: 1 },
+        { q: "खालीलपैकी कोणते इनपुट डिव्हाईस (Input Device) आहे?", opts: ["प्रिंटर (Printer)", "स्पीकर (Speaker)", "कीबोर्ड (Keyboard)", "मॉनिटर (Monitor)"], ans: 2 },
+        { q: "एमएस पेंट (MS Paint) मध्ये चित्र काढण्यासाठी कशाचा वापर होतो?", opts: ["माऊस (Mouse)", "स्पीकर (Speaker)", "सीपीयू (CPU)", "प्रिंटर (Printer)"], ans: 0 },
+        { q: "वर्डपॅड (WordPad) मध्ये अक्षरे ठळक (Bold) करण्यासाठी कोणती की वापरतात?", opts: ["Ctrl + I", "Ctrl + U", "Ctrl + B", "Ctrl + S"], ans: 2 },
+        { q: "कागदावर छापण्यासाठी (Print) कोणते आऊटपूट डिव्हाईस वापरतात?", opts: ["मॉनिटर (Monitor)", "प्रिंटर (Printer)", "माऊस (Mouse)", "स्कॅनर (Scanner)"], ans: 1 }
+    ];
+
+    let selectedQuestions = [];
+    let timerInterval;
+    let timeRemaining = 60 * 60; // 1 तास = 3600 सेकंद
+    let examSubmitted = false;
+
+    function startExam() {
+        const name = document.getElementById("studentName").value.trim();
+        const sClass = document.getElementById("studentClass").value;
+        const division = document.getElementById("studentDivision").value;
+
+        if (!name) { alert("विद्यार्थ्याचे पूर्ण नाव"); return; }
+        if (!sClass) { alert("वर्ग निवडा!"); return; }
+        if (!division) { alert("तुकडी (A, B, C किंवा D) निवडा!"); return; }
+
+        document.getElementById("start-screen").classList.add("hidden");
+        document.getElementById("quiz-screen").classList.remove("hidden");
+        document.getElementById("student-display").innerText = `${name} | ${sClass} - तुकडी ${division}`;
+
+        const shuffled = [...allQuestions].sort(() => 0.5 - Math.random());
+        selectedQuestions = shuffled.slice(0, 30);
+
+        const container = document.getElementById("questions-container");
+        container.innerHTML = "";
+        selectedQuestions.forEach((item, index) => {
+            let html = `<div class="question-card">
+                <div class="q-text">${index + 1}. ${item.q}</div>`;
+            item.opts.forEach((opt, i) => {
+                html += `<label class="option">
+                    <input type="radio" name="q${index}" value="${i}"> ${opt}
+                </label>`;
+            });
+            html += `</div>`;
+            container.innerHTML += html;
+        });
+
+        startTimer();
+    }
+
+    function startTimer() {
+        const timerDisplay = document.getElementById("timer-display");
+        const timerBar = document.getElementById("timer-bar");
+
+        timerInterval = setInterval(() => {
+            timeRemaining--;
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            timerDisplay.innerText = `वेळ शिल्लक: ${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+
+            if (timeRemaining <= 300) {
+                timerBar.classList.add("timer-warning");
+            }
+
+            if (timeRemaining <= 0) {
+                clearInterval(timerInterval);
+                if (!examSubmitted) {
+                    alert("तुमचा १ तासाचा वेळ संपला आहे! तुमची परीक्षा आपोआप सबमिट होत आहे.");
+                    submitExam();
+                }
+            }
+        }, 1000);
+    }
+
+    function submitExam() {
+        if (examSubmitted) return;
+        examSubmitted = true;
+        clearInterval(timerInterval);
+
+        let score = 0;
+        selectedQuestions.forEach((item, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            if (selected && parseInt(selected.value) === item.ans) {
+                score++;
+            }
+        });
+
+        const total = selectedQuestions.length;
+        const wrong = total - score;
+        const percent = ((score / total) * 100).toFixed(2);
+        const passingMarks = Math.ceil(total * 0.35); // 30 साठी किमान 11 गुण
+
+        let grade = "D (सुधारणा आवश्यक)";
+        if (percent >= 85) grade = "A+ (अतिउत्कृष्ट)";
+        else if (percent >= 70) grade = "A (उत्कृष्ट)";
+        else if (percent >= 55) grade = "B (चांगले)";
+        else if (percent >= 35) grade = "C (समाधानकारक)";
+
+        const name = document.getElementById("studentName").value.trim();
+        const sClass = document.getElementById("studentClass").value;
+        const division = document.getElementById("studentDivision").value;
+        const today = new Date().toLocaleDateString('mr-IN');
+
+        document.getElementById("main-header").classList.add("hidden");
+        document.getElementById("quiz-screen").classList.add("hidden");
+        document.getElementById("result-screen").classList.remove("hidden");
+
+        document.getElementById("ms-name").innerText = name;
+        document.getElementById("ms-class-div").innerText = `${sClass} | तुकडी ${division}`;
+        document.getElementById("ms-date").innerText = today;
+        document.getElementById("ms-date-sign").innerText = today;
+        document.getElementById("ms-total").innerText = total;
+        document.getElementById("ms-score").innerText = `${score} / ${total}`;
+        document.getElementById("ms-wrong").innerText = wrong;
+        document.getElementById("ms-percent").innerText = `${percent}%`;
+        document.getElementById("ms-grade").innerText = grade;
+
+        const statusEl = document.getElementById("ms-status");
+        const resultStatus = (score >= passingMarks) ? "PASS (उत्तीर्ण)" : "FAIL (अनुत्तीर्ण)";
+
+        if (score >= passingMarks) {
+            statusEl.className = "ms-status-box pass-box";
+            statusEl.innerText = "निकाल: उत्तीर्ण (PASS) — हार्दिक अभिनंदन!";
+        } else {
+            statusEl.className = "ms-status-box fail-box";
+            statusEl.innerText = "निकाल: अनुत्तीर्ण (FAIL) — पुन्हा सराव करून प्रयत्न करा!";
+        }
+
+        // निकाल Google Sheet मध्ये सेव्ह करण्यासाठी
+        fetch(GOOGLE_SHEET_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                name: name,
+                studentClass: sClass,
+                division: division,
+                total: total,
+                score: score,
+                percent: percent,
+                grade: grade,
+                status: resultStatus
+            })
+        }).catch(err => console.error("Sheet Error:", err));
+    }
+</script>
+</body>
+</html>
