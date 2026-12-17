@@ -66,7 +66,7 @@
         }
         .form-group {
             flex: 1;
-            min-width: 180px;
+            min-width: 150px;
         }
         label {
             display: block;
@@ -74,7 +74,7 @@
             color: #004d40;
             margin-bottom: 4px;
         }
-        input[type="text"], select {
+        input[type="text"], input[type="number"], select {
             width: 100%;
             padding: 12px;
             margin-bottom: 15px;
@@ -84,7 +84,7 @@
             font-size: 16px;
             background-color: #fafafa;
         }
-        input[type="text"]:focus, select:focus {
+        input[type="text"]:focus, input[type="number"]:focus, select:focus {
             border-color: #00796b;
             outline: none;
             background-color: #fff;
@@ -270,6 +270,10 @@
 
         <div class="form-row">
             <div class="form-group">
+                <label for="studentRoll">हजेरी क्रमांक (Roll No.):</label>
+                <input type="number" id="studentRoll" placeholder="उदा. 15" min="1" required>
+            </div>
+            <div class="form-group">
                 <label for="studentClass">वर्ग निवडा (Select Class):</label>
                 <select id="studentClass">
                     <option value="">-- वर्ग निवडा --</option>
@@ -312,6 +316,10 @@
                 <tr>
                     <th>विद्यार्थ्याचे नाव</th>
                     <td id="ms-name"></td>
+                </tr>
+                <tr>
+                    <th>हजेरी क्रमांक (Roll No.)</th>
+                    <td id="ms-roll"></td>
                 </tr>
                 <tr>
                     <th>इयत्ता व तुकडी</th>
@@ -377,16 +385,18 @@
     let timeRemaining = 60 * 60; // 1 तास = 3600 सेकंद
     let examSubmitted = false;
 
-    function getStudentKey(name, sClass, division) {
-        return `scsjbs_exam_${name.toLowerCase().replace(/\s+/g, '_')}_${sClass}_${division}`;
+    function getStudentKey(name, rollNo, sClass, division) {
+        return `scsjbs_exam_${sClass}_${division}_roll_${rollNo}_${name.toLowerCase().replace(/\s+/g, '_')}`;
     }
 
     async function startExam() {
         const name = document.getElementById("studentName").value.trim().replace(/\s+/g, " ");
+        const rollNo = document.getElementById("studentRoll").value.trim();
         const sClass = document.getElementById("studentClass").value;
         const division = document.getElementById("studentDivision").value;
 
         if (!name) { alert("कृपया विद्यार्थ्याचे पूर्ण नाव टाका!"); return; }
+        if (!rollNo) { alert("कृपया हजेरी क्रमांक (Roll No.) टाका!"); return; }
         if (!sClass) { alert("कृपया वर्ग निवडा!"); return; }
         if (!division) { alert("कृपया तुकडी (A, B, C किंवा D) निवडा!"); return; }
 
@@ -395,21 +405,21 @@
         startBtn.innerText = "तपासत आहे, कृपया थांबा...";
 
         try {
-            const checkUrl = `${GOOGLE_SHEET_URL}?name=${encodeURIComponent(name)}&studentClass=${encodeURIComponent(sClass)}&division=${encodeURIComponent(division)}`;
+            const checkUrl = `${GOOGLE_SHEET_URL}?name=${encodeURIComponent(name)}&rollNo=${encodeURIComponent(rollNo)}&studentClass=${encodeURIComponent(sClass)}&division=${encodeURIComponent(division)}`;
             const response = await fetch(checkUrl);
             const result = await response.json();
 
             if (result.exists) {
-                alert(`${name} (${sClass} - तुकडी ${division}), तुम्ही ही परीक्षा यापूर्वीच दिली आहे! कोणत्याही डिव्हाईसवरून पुन्हा परीक्षा देता येत नाही.`);
+                alert(`${name} (हजेरी क्र. ${rollNo}, ${sClass} - तुकडी ${division}), तुम्ही ही परीक्षा यापूर्वीच दिली आहे! कोणत्याही डिव्हाईसवरून पुन्हा परीक्षा देता येत नाही.`);
                 startBtn.disabled = false;
                 startBtn.innerText = "परीक्षा सुरू करा (Start Exam)";
                 return;
             }
         } catch (err) {
             console.error("Check Error:", err);
-            const studentKey = getStudentKey(name, sClass, division);
+            const studentKey = getStudentKey(name, rollNo, sClass, division);
             if (localStorage.getItem(studentKey) === "completed") {
-                alert(`${name} (${sClass} - तुकडी ${division}), तुम्ही ही परीक्षा यापूर्वीच दिली आहे!`);
+                alert(`${name} (हजेरी क्र. ${rollNo}, ${sClass} - तुकडी ${division}), तुम्ही ही परीक्षा यापूर्वीच दिली आहे!`);
                 startBtn.disabled = false;
                 startBtn.innerText = "परीक्षा सुरू करा (Start Exam)";
                 return;
@@ -421,7 +431,7 @@
 
         document.getElementById("start-screen").classList.add("hidden");
         document.getElementById("quiz-screen").classList.remove("hidden");
-        document.getElementById("student-display").innerText = `${name} | ${sClass} - तुकडी ${division}`;
+        document.getElementById("student-display").innerText = `${name} | ह.क्र. ${rollNo} | ${sClass}-${division}`;
 
         const shuffled = [...allQuestions].sort(() => 0.5 - Math.random());
         selectedQuestions = shuffled.slice(0, 30);
@@ -522,17 +532,19 @@
         else if (percent >= 35) grade = "C (समाधानकारक)";
 
         const name = document.getElementById("studentName").value.trim().replace(/\s+/g, " ");
+        const rollNo = document.getElementById("studentRoll").value.trim();
         const sClass = document.getElementById("studentClass").value;
         const division = document.getElementById("studentDivision").value;
         const today = new Date().toLocaleDateString('mr-IN');
 
-        localStorage.setItem(getStudentKey(name, sClass, division), "completed");
+        localStorage.setItem(getStudentKey(name, rollNo, sClass, division), "completed");
 
         document.getElementById("main-header").classList.add("hidden");
         document.getElementById("quiz-screen").classList.add("hidden");
         document.getElementById("result-screen").classList.remove("hidden");
 
         document.getElementById("ms-name").innerText = name;
+        document.getElementById("ms-roll").innerText = rollNo;
         document.getElementById("ms-class-div").innerText = `${sClass} | तुकडी ${division}`;
         document.getElementById("ms-date").innerText = today;
         document.getElementById("ms-date-sign").innerText = today;
@@ -559,6 +571,7 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
                 name: name,
+                rollNo: rollNo,
                 studentClass: sClass,
                 division: division,
                 total: total,
