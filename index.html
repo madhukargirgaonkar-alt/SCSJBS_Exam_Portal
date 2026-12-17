@@ -356,14 +356,2009 @@
 <script>
     const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbyUKGdBTeAEOsBpUfgnt9AnFhcb76WoC2R66Sa-WBEn78cXBhdAOuWQZqmLHiWe2n4D/exec";
 
-    // येथे तुम्ही तुमचे सर्व २०० प्रश्न जोडू शकता (नमुन्यासाठी ५ प्रश्न दिले आहेत)
+    // संपूर्ण २०० द्विभाषिक (मराठी व इंग्रजी) बहुपर्यायी प्रश्न
     const allQuestions = [
-        { q: "संगणकाचा मेंदू (Brain of Computer) कोणाला म्हणतात?", opts: ["मॉनिटर (Monitor)", "सीपीयू (CPU)", "माऊस (Mouse)", "कीबोर्ड (Keyboard)"], ans: 1 },
-        { q: "खालीलपैकी कोणते इनपुट डिव्हाईस (Input Device) आहे?", opts: ["प्रिंटर (Printer)", "स्पीकर (Speaker)", "कीबोर्ड (Keyboard)", "मॉनिटर (Monitor)"], ans: 2 },
-        { q: "एमएस पेंट (MS Paint) मध्ये चित्र काढण्यासाठी कशाचा वापर होतो?", opts: ["माऊस (Mouse)", "स्पीकर (Speaker)", "सीपीयू (CPU)", "प्रिंटर (Printer)"], ans: 0 },
-        { q: "वर्डपॅड (WordPad) मध्ये अक्षरे ठळक (Bold) करण्यासाठी कोणती की वापरतात?", opts: ["Ctrl + I", "Ctrl + U", "Ctrl + B", "Ctrl + S"], ans: 2 },
-        { q: "कागदावर छापण्यासाठी (Print) कोणते आऊटपूट डिव्हाईस वापरतात?", opts: ["मॉनिटर (Monitor)", "प्रिंटर (Printer)", "माऊस (Mouse)", "स्कॅनर (Scanner)"], ans: 1 }
-    ];
+        {
+                "q": "संगणकाचा मेंदू (Brain of Computer) कोणाला म्हणतात?",
+                "opts": [
+                        "मॉनिटर (Monitor)",
+                        "सीपीयू (CPU)",
+                        "माऊस (Mouse)",
+                        "कीबोर्ड (Keyboard)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "संगणक कशावर चालतो? (What does a computer run on?)",
+                "opts": [
+                        "पाणी (Water)",
+                        "वीज (Electricity)",
+                        "वायू (Air)",
+                        "तेल (Oil)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "टीव्हीसारखा दिसणारा संगणकाचा भाग कोणता? (Which part of the computer looks like a TV?)",
+                "opts": [
+                        "सीपीयू (CPU)",
+                        "मॉनिटर (Monitor)",
+                        "माऊस (Mouse)",
+                        "प्रिंटर (Printer)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "संगणकाचा वापर करून आपण काय करू शकतो? (What can we do using a computer?)",
+                "opts": [
+                        "चित्र काढू शकतो (Draw pictures)",
+                        "स्वयंपाक करू शकतो (Cook food)",
+                        "कपडे धुवू शकतो (Wash clothes)",
+                        "झाडे लावू शकतो (Plant trees)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "संगणक कधीही थकत नाही. हे विधान बरोबर आहे का? (A computer never gets tired. Is this true?)",
+                "opts": [
+                        "चूक (False)",
+                        "बरोबर (True)",
+                        "कधीकधी (Sometimes)",
+                        "माहित नाही (Don't know)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "लॅपटॉप (Laptop) हा कोणत्या प्रकारचा संगणक आहे? (What kind of computer is a laptop?)",
+                "opts": [
+                        "मोठा डेस्कटॉप (Big desktop)",
+                        "सहज नेता येणारा (Portable)",
+                        "खूप जड (Very heavy)",
+                        "फक्त खेळण्याचे साधन (Only a toy)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "संगणकाचे जनक (Father of Computer) म्हणून कोणाला ओळखले जाते?",
+                "opts": [
+                        "चार्ल्स बॅबेज (Charles Babbage)",
+                        "न्यूटन (Newton)",
+                        "थॉमस एडिसन (Thomas Edison)",
+                        "आइन्स्टाईन (Einstein)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "संगणकाचा कोणता भाग माहिती साठवून (Store) ठेवतो?",
+                "opts": [
+                        "मॉनिटर (Monitor)",
+                        "कीबोर्ड (Keyboard)",
+                        "हार्ड डिस्क / मेमरी (Hard Disk / Memory)",
+                        "स्पीकर (Speaker)"
+                ],
+                "ans": 2
+        },
+        {
+                "q": "संगणक चालू करण्याच्या क्रियेला काय म्हणतात? (What is starting a computer called?)",
+                "opts": [
+                        "बूटिंग (Booting)",
+                        "शटडाऊन (Shutdown)",
+                        "डिलीटिंग (Deleting)",
+                        "प्रिंटिंग (Printing)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "संगणक बंद करण्यासाठी कोणता पर्याय वापरतात? (Which option is used to turn off a computer?)",
+                "opts": [
+                        "Restart",
+                        "Shut down",
+                        "Open",
+                        "Save"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "संगणकावर काम करताना वीज गेल्यास तात्पुरता आधार कोण देतो?",
+                "opts": [
+                        "UPS (यूपीएस)",
+                        "माऊस (Mouse)",
+                        "स्पीकर (Speaker)",
+                        "प्रिंटर (Printer)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "कॅल्क्युलेटरपेक्षा संगणक कसा असतो? (How is a computer compared to a calculator?)",
+                "opts": [
+                        "जास्त वेगवान व स्मार्ट (Faster and smarter)",
+                        "हळू (Slower)",
+                        "छोटा (Smaller)",
+                        "जुना (Older)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "संगणकावर गाणी ऐकण्यासाठी कशाचा वापर होतो? (What is used to listen to songs on a computer?)",
+                "opts": [
+                        "कीबोर्ड (Keyboard)",
+                        "स्पीकर (Speaker)",
+                        "प्रिंटर (Printer)",
+                        "स्कॅनर (Scanner)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "CPU चे पूर्ण नाव काय आहे? (What is the full form of CPU?)",
+                "opts": [
+                        "Central Processing Unit",
+                        "Computer Power Unit",
+                        "Central Print Unit",
+                        "Control Panel Unit"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "आपल्या घरामध्ये वापरल्या जाणाऱ्या संगणकाला काय म्हणतात?",
+                "opts": [
+                        "सुपर कॉम्प्युटर (Super Computer)",
+                        "पर्सनल कॉम्प्युटर / PC (Personal Computer)",
+                        "मेनफ्रेम (Mainframe)",
+                        "रोबोट (Robot)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "बँकेमध्ये संगणकाचा वापर कशासाठी केला जातो? (Why is a computer used in a bank?)",
+                "opts": [
+                        "हिशोब व व्यवहार ठेवण्यासाठी (Accounts and transactions)",
+                        "चित्र काढण्यासाठी (Drawing)",
+                        "खेळ खेळण्यासाठी (Playing games)",
+                        "जेवण बनवण्यासाठी (Cooking)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "शाळेत संगणकाचा वापर कशासाठी होतो? (What is a computer used for in school?)",
+                "opts": [
+                        "शिकणे व गुणपत्रक तयार करणे (Learning and making marksheets)",
+                        "शेती करण्यासाठी (Farming)",
+                        "कपडे शिवण्यासाठी (Sewing)",
+                        "घर बांधण्यासाठी (Building houses)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "संगणकातील सर्व भागांना जोडणारी मुख्य तार किंवा सिस्टीम कोठे असते?",
+                "opts": [
+                        "सीपीयू कॅबिनेटमध्ये (In CPU Cabinet)",
+                        "मॉनिटरवर (On Monitor)",
+                        "माऊसमध्ये (In Mouse)",
+                        "टेबलाखाली (Under the table)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "आपण संगणकावर पाहिलेली फाईल जतन (Save) न केल्यास काय होते?",
+                "opts": [
+                        "ती नाहीशी होऊ शकते (It may be lost)",
+                        "ती मोठी होते (It becomes bigger)",
+                        "ती प्रिंट होते (It gets printed)",
+                        "काहीच होत नाही (Nothing happens)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "मोबाईल फोन आणि टॅब्लेट हे सुद्धा एक प्रकारचे संगणक आहेत का?",
+                "opts": [
+                        "होय (Yes)",
+                        "नाही (No)",
+                        "फक्त कॅल्क्युलेटर (Only calculator)",
+                        "फक्त घड्याळ (Only clock)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "खालीलपैकी कोणते इनपुट डिव्हाईस (Input Device) आहे?",
+                "opts": [
+                        "प्रिंटर (Printer)",
+                        "स्पीकर (Speaker)",
+                        "कीबोर्ड (Keyboard)",
+                        "मॉनिटर (Monitor)"
+                ],
+                "ans": 2
+        },
+        {
+                "q": "कीबोर्डवर (Keyboard) कशासाठी बटणे असतात? (Why are keys on a keyboard?)",
+                "opts": [
+                        "टाईप करण्यासाठी (To type)",
+                        "प्रिंट काढण्यासाठी (To print)",
+                        "आवाज ऐकण्यासाठी (To listen to sound)",
+                        "व्हिडिओ पाहण्यासाठी (To watch videos)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "उंदरासारखे (Mouse) दिसणारे संगणकाचे इनपुट साधन कोणते?",
+                "opts": [
+                        "कीबोर्ड (Keyboard)",
+                        "माऊस (Mouse)",
+                        "मॉनिटर (Monitor)",
+                        "सीपीयू (CPU)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "कीबोर्डवरील सर्वात मोठी की (Longest key) कोणती?",
+                "opts": [
+                        "Enter Key",
+                        "Spacebar",
+                        "Shift Key",
+                        "Backspace"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "नवीन ओळीवर (New line) जाण्यासाठी कोणती की दाबतात?",
+                "opts": [
+                        "Spacebar",
+                        "Enter",
+                        "Delete",
+                        "Caps Lock"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "माऊसमध्ये साधारणपणे किती मुख्य बटणे असतात? (How many main buttons does a mouse usually have?)",
+                "opts": [
+                        "१ (1)",
+                        "२ किंवा ३ (2 or 3)",
+                        "१० (10)",
+                        "५ (5)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "संगणकात आपला आवाज रेकॉर्ड करण्यासाठी कोणते इनपुट डिव्हाईस वापरतात?",
+                "opts": [
+                        "स्पीकर (Speaker)",
+                        "मायक्रोफोन (Microphone)",
+                        "मॉनिटर (Monitor)",
+                        "प्रिंटर (Printer)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "कागदावरील फोटो किंवा दस्तऐवज संगणकात घेण्यासाठी कशाचा वापर करतात?",
+                "opts": [
+                        "प्रिंटर (Printer)",
+                        "स्कॅनर (Scanner)",
+                        "स्पीकर (Speaker)",
+                        "मॉनिटर (Monitor)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "सर्व अक्षरे कॅपिटल (CAPITAL) टाईप करण्यासाठी कोणती की वापरतात?",
+                "opts": [
+                        "Caps Lock",
+                        "Enter",
+                        "Spacebar",
+                        "Tab"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "कर्सरच्या डावीकडील अक्षर खोडण्यासाठी कोणती की वापरतात?",
+                "opts": [
+                        "Enter",
+                        "Backspace",
+                        "Shift",
+                        "Alt"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "कर्सरच्या उजवीकडील अक्षर खोडण्यासाठी कोणती की वापरतात?",
+                "opts": [
+                        "Delete",
+                        "Spacebar",
+                        "Caps Lock",
+                        "Ctrl"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "व्हिडिओ कॉल करताना आपला चेहरा दाखवण्यासाठी कोणते साधन वापरतात?",
+                "opts": [
+                        "वेबकॅम (Webcam)",
+                        "स्पीकर (Speaker)",
+                        "प्रिंटर (Printer)",
+                        "प्लॉटर (Plotter)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "संगणकावर गेम खेळण्यासाठी वापरले जाणारे साधन कोणते?",
+                "opts": [
+                        "जॉयस्टिक (Joystick)",
+                        "प्रिंटर (Printer)",
+                        "स्पीकर (Speaker)",
+                        "मॉनिटर (Monitor)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "कीबोर्डवर एकूण किती अंक कीज (Number keys 0-9) एका ओळीत असतात?",
+                "opts": [
+                        "५ (5)",
+                        "१० (10)",
+                        "२० (20)",
+                        "२ (2)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "माऊसचे डावे बटण एकदा दाबण्याच्या क्रियेला काय म्हणतात?",
+                "opts": [
+                        "डबल क्लिक (Double Click)",
+                        "सिंगल क्लिक (Single Click)",
+                        "राईट क्लिक (Right Click)",
+                        "ड्रॅग (Drag)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "कागदावर छापण्यासाठी (Print) कोणते आऊटपूट डिव्हाईस वापरतात?",
+                "opts": [
+                        "मॉनिटर (Monitor)",
+                        "प्रिंटर (Printer)",
+                        "माऊस (Mouse)",
+                        "स्कॅनर (Scanner)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "खालीलपैकी कोणते आऊटपूट डिव्हाईस (Output Device) आहे?",
+                "opts": [
+                        "मॉनिटर (Monitor)",
+                        "कीबोर्ड (Keyboard)",
+                        "माऊस (Mouse)",
+                        "स्कॅनर (Scanner)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "आपण टाईप केलेले अक्षर आपल्याला कोठे दिसते? (Where do we see what we type?)",
+                "opts": [
+                        "मॉनिटरवर (On Monitor)",
+                        "माऊसवर (On Mouse)",
+                        "स्पीकरवर (On Speaker)",
+                        "सीपीयूवर (On CPU)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "गाणी आणि आवाज ऐकण्यासाठी कोणते आऊटपूट डिव्हाईस वापरतात?",
+                "opts": [
+                        "मायक्रोफोन (Microphone)",
+                        "स्पीकर (Speaker)",
+                        "स्कॅनर (Scanner)",
+                        "वेबकॅम (Webcam)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "इतरांना त्रास न होता फक्त स्वतः आवाज ऐकण्यासाठी काय वापरतात?",
+                "opts": [
+                        "हेडफोन (Headphones)",
+                        "प्रिंटर (Printer)",
+                        "माऊस (Mouse)",
+                        "कीबोर्ड (Keyboard)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "प्रिंटरवरून निघणाऱ्या कागदावरील प्रतीला काय म्हणतात?",
+                "opts": [
+                        "सॉफ्ट कॉपी (Soft Copy)",
+                        "हार्ड कॉपी (Hard Copy)",
+                        "फाईल्स (Files)",
+                        "फोल्डर (Folder)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "मॉनिटरच्या स्क्रीनवर दिसणाऱ्या माहितील काय म्हणतात?",
+                "opts": [
+                        "हार्ड कॉपी (Hard Copy)",
+                        "सॉफ्ट कॉपी (Soft Copy)",
+                        "पेपर कॉपी (Paper Copy)",
+                        "बुक कॉपी (Book Copy)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "वर्गात मोठ्या पडद्यावर चित्र दाखवण्यासाठी कोणते आऊटपूट डिव्हाईस वापरतात?",
+                "opts": [
+                        "प्रोजेक्टर (Projector)",
+                        "माऊस (Mouse)",
+                        "कीबोर्ड (Keyboard)",
+                        "स्कॅनर (Scanner)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "खालीलपैकी कोणते आऊटपूट डिव्हाईस नाही? (Which is NOT an output device?)",
+                "opts": [
+                        "मॉनिटर (Monitor)",
+                        "प्रिंटर (Printer)",
+                        "कीबोर्ड (Keyboard)",
+                        "स्पीकर (Speaker)"
+                ],
+                "ans": 2
+        },
+        {
+                "q": "मॉनिटरला दुसरे काय नाव आहे? (What is another name for Monitor?)",
+                "opts": [
+                        "VDU (व्हिज्युअल डिस्प्ले युनिट)",
+                        "CPU",
+                        "UPS",
+                        "ALU"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "मोठे नकाशे आणि बॅनर छापण्यासाठी कोणते आऊटपूट साधन वापरतात?",
+                "opts": [
+                        "प्लॉटर (Plotter)",
+                        "मायक्रोफोन (Microphone)",
+                        "माऊस (Mouse)",
+                        "जॉयस्टिक (Joystick)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "स्मार्ट बोर्ड (Interactive Panel) हे कोणते काम करते?",
+                "opts": [
+                        "फक्त इनपुट (Only Input)",
+                        "फक्त आऊटपूट (Only Output)",
+                        "इनपुट आणि आऊटपूट दोन्ही (Both Input and Output)",
+                        "काहीच नाही (None)"
+                ],
+                "ans": 2
+        },
+        {
+                "q": "प्रिंटरमध्ये कशाचा वापर करून छपाई केली जाते? (What is used inside a printer to print?)",
+                "opts": [
+                        "शाई / टोनर (Ink / Toner)",
+                        "पाणी (Water)",
+                        "दूध (Milk)",
+                        "माती (Soil)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "मॉनिटरवर दिसणारे छोटे चित्र (Icons) उघडण्यासाठी आपण काय वापरतो?",
+                "opts": [
+                        "प्रिंटर (Printer)",
+                        "माऊस (Mouse)",
+                        "स्पीकर (Speaker)",
+                        "हेडफोन (Headphones)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "संगणकाला माहिती दिल्यावर जो निकाल बाहेर मिळतो त्याला काय म्हणतात?",
+                "opts": [
+                        "इनपुट (Input)",
+                        "प्रोसेस (Process)",
+                        "आऊटपूट (Output)",
+                        "स्टोरेज (Storage)"
+                ],
+                "ans": 2
+        },
+        {
+                "q": "एमएस पेंट (MS Paint) मध्ये चित्र काढण्यासाठी कशाचा वापर होतो?",
+                "opts": [
+                        "माऊस (Mouse)",
+                        "स्पीकर (Speaker)",
+                        "सीपीयू (CPU)",
+                        "प्रिंटर (Printer)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Paint हा प्रोग्राम कशासाठी वापरला जातो? (What is MS Paint used for?)",
+                "opts": [
+                        "चित्र काढणे व रंगवणे (Drawing and coloring)",
+                        "हिशोब करणे (Accounting)",
+                        "गाणी ऐकणे (Listening to songs)",
+                        "ईमेल पाठवणे (Sending emails)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Paint मध्ये काढलेले चित्र खोडण्यासाठी कोणते टूल वापरतात?",
+                "opts": [
+                        "Pencil",
+                        "Eraser (खोडरबर)",
+                        "Line",
+                        "Oval"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "आकृतीमध्ये रंग भरण्यासाठी कोणते टूल वापरतात? (Which tool is used to fill color?)",
+                "opts": [
+                        "Fill with color (रंगाचा डबा)",
+                        "Eraser",
+                        "Text",
+                        "Magnifier"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Paint मध्ये गोल (Circle) काढण्यासाठी कोणता आकार (Shape) वापरतात?",
+                "opts": [
+                        "Rectangle",
+                        "Oval",
+                        "Triangle",
+                        "Line"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Paint मध्ये सरळ रेषा काढण्यासाठी कोणते टूल वापरतात?",
+                "opts": [
+                        "Line (रेषा)",
+                        "Oval",
+                        "Eraser",
+                        "Brush"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Paint मध्ये चौकोन किंवा आयत काढण्यासाठी कोणता आकार वापरतात?",
+                "opts": [
+                        "Rectangle (आयत)",
+                        "Oval",
+                        "Star",
+                        "Arrow"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Paint मध्ये चित्र मोठे करून पाहण्यासाठी कोणते टूल वापरतात?",
+                "opts": [
+                        "Magnifier (भिंग)",
+                        "Pencil",
+                        "Eraser",
+                        "Fill"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Paint मध्ये चित्रावर नाव लिहिण्यासाठी कोणते टूल वापरतात?",
+                "opts": [
+                        "Text (A)",
+                        "Line",
+                        "Oval",
+                        "Brush"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Paint मध्ये कोणता भाग पांढऱ्या कागदासारखा असतो जिथे आपण चित्र काढतो?",
+                "opts": [
+                        "ड्रॉइंग एरिया / कॅनव्हास (Drawing Area)",
+                        "टायटल बार (Title Bar)",
+                        "टास्कबार (Taskbar)",
+                        "मेनू बार (Menu Bar)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "वर्डपॅड (WordPad) मध्ये आपण काय करू शकतो? (What can we do in WordPad?)",
+                "opts": [
+                        "मजकूर टाईप व एडिट (Type and edit text)",
+                        "व्हिडिओ कॉल (Video call)",
+                        "गाणी रेकॉर्ड (Record songs)",
+                        "नेट चालवणे (Browse internet)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "वर्डपॅडमध्ये अक्षरे ठळक (Bold) करण्यासाठी कोणते बटण दाबतात?",
+                "opts": [
+                        "B",
+                        "I",
+                        "U",
+                        "S"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "वर्डपॅडमध्ये अक्षरे तिरकी (Italic) करण्यासाठी कोणते बटण वापरतात?",
+                "opts": [
+                        "B",
+                        "I",
+                        "U",
+                        "A"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "वर्डपॅडमध्ये अक्षरांच्या खाली रेघ (Underline) मारण्यासाठी कोणते बटण वापरतात?",
+                "opts": [
+                        "B",
+                        "I",
+                        "U",
+                        "C"
+                ],
+                "ans": 2
+        },
+        {
+                "q": "अक्षरांचा आकार लहान-मोठा करण्यासाठी कशाचा वापर होतो?",
+                "opts": [
+                        "Font Size",
+                        "Font Color",
+                        "Eraser",
+                        "Bold"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "वर्डपॅडमध्ये फाईल सेव्ह (Save) करण्यासाठी कोणती की वापरतात?",
+                "opts": [
+                        "Ctrl + S",
+                        "Ctrl + P",
+                        "Ctrl + Z",
+                        "Ctrl + C"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "अक्षरांचा रंग बदलण्यासाठी कोणता पर्याय वापरतात?",
+                "opts": [
+                        "Text Color / Font Color",
+                        "Bold",
+                        "Italic",
+                        "Zoom"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Paint मध्ये सर्वात वरच्या पट्टीला जिथे फाईलचे नाव दिसते तिला काय म्हणतात?",
+                "opts": [
+                        "टायटल बार (Title Bar)",
+                        "स्टेटस बार (Status Bar)",
+                        "टास्कबार (Taskbar)",
+                        "रिबन (Ribbon)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Paint मध्ये चित्र रंगवण्यासाठी कोणत्या गटातून रंग निवडतात?",
+                "opts": [
+                        "Colors Group",
+                        "Shapes Group",
+                        "Tools Group",
+                        "Clipboard"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "वर्डपॅडमध्ये तयार केलेली फाईल प्रिंट करण्यासाठी कोणती शॉर्टकट की वापरतात?",
+                "opts": [
+                        "Ctrl + P",
+                        "Ctrl + S",
+                        "Ctrl + N",
+                        "Ctrl + O"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "संगणक ज्या क्रमाने काम करतो तो योग्य क्रम कोणता? (IPO Cycle)",
+                "opts": [
+                        "Output - Input - Process",
+                        "Input - Process - Output",
+                        "Process - Output - Input",
+                        "Input - Output - Process"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "संगणकाचे जे भाग आपण हाताने स्पर्श करून पाहू शकतो त्यांना काय म्हणतात?",
+                "opts": [
+                        "सॉफ्टवेअर (Software)",
+                        "हार्डवेअर (Hardware)",
+                        "डेटा (Data)",
+                        "व्हायरस (Virus)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "संगणकातील प्रोग्राम्स व ॲप्सना काय म्हणतात? (What are computer programs called?)",
+                "opts": [
+                        "हार्डवेअर (Hardware)",
+                        "सॉफ्टवेअर (Software)",
+                        "केबल्स (Cables)",
+                        "मॉनिटर (Monitor)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "डेस्कटॉपच्या सर्वात खालच्या आडव्या पट्टीला काय म्हणतात?",
+                "opts": [
+                        "टायटल बार (Title Bar)",
+                        "टास्कबार (Taskbar)",
+                        "मेनू बार (Menu Bar)",
+                        "स्क्रोल बार (Scroll Bar)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "टास्कबारच्या डाव्या बाजूला कोणते मुख्य बटण असते?",
+                "opts": [
+                        "Start Button",
+                        "Close Button",
+                        "Minimize Button",
+                        "Save Button"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "डिलीट केलेल्या फाईल्स संगणकात तात्पुरत्या कोठे जातात?",
+                "opts": [
+                        "My Computer",
+                        "Recycle Bin",
+                        "Documents",
+                        "Desktop"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "डेस्कटॉपवरील छोट्या चित्रांना काय म्हणतात? (Small pictures on desktop are called?)",
+                "opts": [
+                        "आयकोंस (Icons)",
+                        "फाईल (Files)",
+                        "बटणे (Buttons)",
+                        "कीज (Keys)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "एकापेक्षा जास्त फाईल्स व्यवस्थित ठेवण्यासाठी कशाचा वापर होतो?",
+                "opts": [
+                        "फोल्डर (Folder)",
+                        "रिसायकल बिन (Recycle Bin)",
+                        "माऊस (Mouse)",
+                        "पेंट (Paint)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "खालीलपैकी कोणती ऑपरेटिंग सिस्टीम (Operating System) आहे?",
+                "opts": [
+                        "Windows",
+                        "MS Paint",
+                        "WordPad",
+                        "Notepad"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "संगणकात काम करताना स्क्रीनवर दिसणारी मुख्य पार्श्वभूमी (Background) काय असते?",
+                "opts": [
+                        "वॉलपेपर (Wallpaper)",
+                        "आयकॉन (Icon)",
+                        "विंडो (Window)",
+                        "कर्सर (Cursor)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "संगणकाची कोणती मेमरी तात्पुरती (Temporary) असते?",
+                "opts": [
+                        "RAM",
+                        "Hard Disk",
+                        "Pen Drive",
+                        "CD/DVD"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "संगणकाची कोणती मेमरी कायमस्वरूपी (Permanent) असते?",
+                "opts": [
+                        "RAM",
+                        "ROM / Hard Disk",
+                        "Cache",
+                        "None"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "RAM चे पूर्ण नाव काय आहे? (Full form of RAM)",
+                "opts": [
+                        "Random Access Memory",
+                        "Read All Memory",
+                        "Run Access Memory",
+                        "Rapid Action Memory"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "ROM चे पूर्ण नाव काय आहे? (Full form of ROM)",
+                "opts": [
+                        "Read Only Memory",
+                        "Random Only Memory",
+                        "Run Only Memory",
+                        "Read Output Memory"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "माहिती एका संगणकावरून दुसऱ्या संगणकावर नेण्यासाठी काय वापरतात?",
+                "opts": [
+                        "पेन ड्राईव्ह (Pen Drive)",
+                        "कीबोर्ड (Keyboard)",
+                        "माऊस (Mouse)",
+                        "मॉनिटर (Monitor)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "विंडोच्या वरच्या उजव्या कोपऱ्यातील 'X' बटणाचा उपयोग काय?",
+                "opts": [
+                        "विंडो बंद करणे (Close)",
+                        "विंडो लहान करणे (Minimize)",
+                        "विंडो मोठी करणे (Maximize)",
+                        "विंडो सेव्ह करणे (Save)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "विंडोच्या वरच्या उजव्या कोपऱ्यातील '-' बटणाचा उपयोग काय?",
+                "opts": [
+                        "बंद करणे (Close)",
+                        "मिनिमाईज करणे (Minimize)",
+                        "डिलीट करणे (Delete)",
+                        "प्रिंट करणे (Print)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "USB चे पूर्ण नाव काय आहे? (Full form of USB)",
+                "opts": [
+                        "Universal Serial Bus",
+                        "United System Bus",
+                        "Universal System Board",
+                        "Ultra Serial Bus"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "इंटरनेटमुळे जगभरातील संगणक एकमेकांशी कसे जोडले जातात?",
+                "opts": [
+                        "नेटवर्कद्वारे (Through Network)",
+                        "फक्त तारेने (Only wire)",
+                        "प्रिंटरद्वारे (By Printer)",
+                        "माऊसद्वारे (By Mouse)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "CPU मधील गणिती क्रिया कोणता भाग करतो? (Which part does math calculations in CPU?)",
+                "opts": [
+                        "ALU (Arithmetic Logic Unit)",
+                        "MU",
+                        "CU",
+                        "UPS"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "कीबोर्डवरील F1 ते F12 या कीजना काय म्हणतात?",
+                "opts": [
+                        "फंक्शन कीज (Function Keys)",
+                        "अल्फाबेट कीज (Alphabet Keys)",
+                        "नंबर कीज (Number Keys)",
+                        "अ‍ॅरो कीज (Arrow Keys)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "कीबोर्डवर एकूण किती अ‍ॅरो कीज (Arrow / Cursor keys) असतात?",
+                "opts": [
+                        "२ (2)",
+                        "४ (4)",
+                        "६ (6)",
+                        "८ (8)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "दुसऱ्या कीसोबत दाबून स्पेशल चिन्ह टाईप करण्यासाठी कोणती की वापरतात?",
+                "opts": [
+                        "Shift Key",
+                        "Spacebar",
+                        "Caps Lock",
+                        "Enter"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "माऊसचे डावे बटण सलग दोनदा दाबण्याला काय म्हणतात?",
+                "opts": [
+                        "डबल क्लिक (Double Click)",
+                        "राईट क्लिक (Right Click)",
+                        "सिंगल क्लिक (Single Click)",
+                        "स्क्रोल (Scroll)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "एखादी वस्तू माऊसने धरून दुसऱ्या जागी नेण्याला काय म्हणतात?",
+                "opts": [
+                        "क्लिक (Click)",
+                        "ड्रॅग अँड ड्रॉप (Drag and Drop)",
+                        "स्क्रोल (Scroll)",
+                        "टाईप (Type)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "माऊसवरील मधले चाक (Scroll Wheel) कशासाठी वापरतात?",
+                "opts": [
+                        "पेज वर-खाली करण्यासाठी (Scroll page up/down)",
+                        "संगणक बंद करण्यासाठी (Shutdown)",
+                        "रंग भरण्यासाठी (Fill color)",
+                        "नाव लिहिण्यासाठी (Type name)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "कोणते डिव्हाईस मॉलमधील वस्तूंवरील काळ्या रेषा (Barcode) वाचते?",
+                "opts": [
+                        "बारकोड रीडर (Barcode Reader)",
+                        "प्रिंटर (Printer)",
+                        "मॉनिटर (Monitor)",
+                        "स्पीकर (Speaker)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "कीबोर्डवर A ते Z अशी एकूण किती अक्षर कीज (Alphabet keys) असतात?",
+                "opts": [
+                        "२४ (24)",
+                        "२६ (26)",
+                        "२० (20)",
+                        "३० (30)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "खालीलपैकी कोणते पॉइंटिंग डिव्हाईस (Pointing Device) आहे?",
+                "opts": [
+                        "माऊस (Mouse)",
+                        "कीबोर्ड (Keyboard)",
+                        "प्रिंटर (Printer)",
+                        "स्पीकर (Speaker)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "लॅपटॉपवर माऊसऐवजी कोणता भाग वापरला जातो?",
+                "opts": [
+                        "टचपॅड (Touchpad)",
+                        "स्पीकर (Speaker)",
+                        "वेबकॅम (Webcam)",
+                        "स्कॅनर (Scanner)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "कोणती की दाबल्याने कर्सर थेट ओळीच्या सुरुवातीला (Start of line) जातो?",
+                "opts": [
+                        "Home Key",
+                        "End Key",
+                        "Enter Key",
+                        "Delete Key"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "कोणती की दाबल्याने कर्सर ओळीच्या शेवटी (End of line) जातो?",
+                "opts": [
+                        "End Key",
+                        "Home Key",
+                        "Tab Key",
+                        "Esc Key"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "सुरू असलेला प्रोग्राम किंवा डायलॉग बॉक्स रद्द करण्यासाठी कोणती की वापरतात?",
+                "opts": [
+                        "Esc (Escape)",
+                        "Enter",
+                        "Caps Lock",
+                        "Num Lock"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "उजव्या बाजूचा नंबर पॅड (Numeric Keypad) चालू/बंद करण्यासाठी कोणती की असते?",
+                "opts": [
+                        "Num Lock",
+                        "Caps Lock",
+                        "Scroll Lock",
+                        "Shift"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "माऊसचे उजवे बटण (Right Click) दाबल्यावर काय उघडते?",
+                "opts": [
+                        "शॉर्टकट मेनू (Context/Shortcut Menu)",
+                        "फाईल्स डिलीट होतात",
+                        "कॉम्प्युटर बंद होतो",
+                        "गाणे सुरू होते"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "एखाद्या मोठ्या डॉक्युमेंटमध्ये पटकन खाली जाण्यासाठी कोणती की वापरतात?",
+                "opts": [
+                        "Page Down",
+                        "Page Up",
+                        "Home",
+                        "Shift"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "एखाद्या डॉक्युमेंटमध्ये थोडी जास्त जागा (५ स्पेस) सोडण्यासाठी कोणती की वापरतात?",
+                "opts": [
+                        "Tab Key",
+                        "Enter Key",
+                        "Ctrl Key",
+                        "Alt Key"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "डिजिटल कॅमेरा संगणकासाठी कोणते डिव्हाईस म्हणून काम करतो?",
+                "opts": [
+                        "इनपुट डिव्हाईस (Input)",
+                        "आऊटपूट डिव्हाईस (Output)",
+                        "स्टोरेज नाही",
+                        "प्रोसेसर"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "ओएमआर (OMR) शीट तपासण्यासाठी कोणते इनपुट डिव्हाईस वापरतात?",
+                "opts": [
+                        "OMR Reader",
+                        "Printer",
+                        "Speaker",
+                        "Monitor"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "माईक / मायक्रोफोन कोणती माहिती इनपुट म्हणून घेतो?",
+                "opts": [
+                        "आवाज (Audio/Sound)",
+                        "चित्र (Image)",
+                        "मजकूर (Text)",
+                        "व्हिडिओ (Video)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "खालीलपैकी कोणता प्रिंटरचा प्रकार नाही? (Which is NOT a printer type?)",
+                "opts": [
+                        "इंकजेट (Inkjet)",
+                        "लेझर (Laser)",
+                        "डॉट मॅट्रिक्स (Dot Matrix)",
+                        "ऑप्टिकल (Optical)"
+                ],
+                "ans": 3
+        },
+        {
+                "q": "अतिशय वेगाने आणि सुबक छपाई कोणता प्रिंटर करतो?",
+                "opts": [
+                        "लेझर प्रिंटर (Laser Printer)",
+                        "डॉट मॅट्रिक्स (Dot Matrix)",
+                        "स्कॅनर (Scanner)",
+                        "प्लॉटर (Plotter)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "CRT, LCD आणि LED हे कशाचे प्रकार आहेत?",
+                "opts": [
+                        "मॉनिटरचे (Types of Monitors)",
+                        "माऊसचे (Mouse)",
+                        "कीबोर्डचे (Keyboard)",
+                        "प्रिंटरचे (Printer)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "LCD चे पूर्ण नाव काय आहे? (Full form of LCD)",
+                "opts": [
+                        "Liquid Crystal Display",
+                        "Light Crystal Display",
+                        "Long Clear Display",
+                        "Low Cost Display"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "LED चे पूर्ण नाव काय आहे? (Full form of LED)",
+                "opts": [
+                        "Light Emitting Diode",
+                        "Liquid Energy Display",
+                        "Light Electronic Device",
+                        "Long Energy Diode"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "इंकजेट प्रिंटरमध्ये शाई कशामध्ये भरलेली असते?",
+                "opts": [
+                        "कार्ट्रिज (Cartridge)",
+                        "बॉटलमध्ये (Bottle)",
+                        "पेनमध्ये (Pen)",
+                        "डिस्कमध्ये (Disk)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "इयरफोन आणि हेडफोन ही कोणती डिव्हाईस आहेत?",
+                "opts": [
+                        "आऊटपूट डिव्हाईस (Output Devices)",
+                        "इनपुट डिव्हाईस (Input Devices)",
+                        "मेमरी डिव्हाईस (Memory)",
+                        "प्रोसेसिंग डिव्हाईस"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "मॉनिटरच्या स्क्रीनचा आकार (Size) कसा मोजला जातो?",
+                "opts": [
+                        "तिरपा / कर्णरेषेत (Diagonally in inches)",
+                        "उभा (Vertically)",
+                        "आडवा (Horizontally)",
+                        "किलोमध्ये (In kg)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "मॉनिटरवर दिसणारे छोटे ठिपके जे चित्र बनवतात त्यांना काय म्हणतात?",
+                "opts": [
+                        "पिक्सेल्स (Pixels)",
+                        "बिट्स (Bits)",
+                        "बाईट्स (Bytes)",
+                        "डॉक्ट्स (Dots)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "बँकेत पावती (Receipt) छापण्यासाठी कोणता प्रिंटर वापरतात?",
+                "opts": [
+                        "थर्मल प्रिंटर (Thermal Printer)",
+                        "३डी प्रिंटर (3D Printer)",
+                        "प्लॉटर (Plotter)",
+                        "स्कॅनर (Scanner)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Paint मधील फाईलचे डिफॉल्ट नाव काय असते? (Default file name)",
+                "opts": [
+                        "Untitled",
+                        "Document1",
+                        "Book1",
+                        "Paint1"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Paint मध्ये काढलेले चित्र सरळ ४५° किंवा परिपूर्ण गोल काढण्यासाठी कोणती की दाबून धरतात?",
+                "opts": [
+                        "Shift Key",
+                        "Ctrl Key",
+                        "Alt Key",
+                        "Tab Key"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "केलेली शेवटची कृती रद्द करण्यासाठी (Undo) कोणती शॉर्टकट की वापरतात?",
+                "opts": [
+                        "Ctrl + Z",
+                        "Ctrl + Y",
+                        "Ctrl + X",
+                        "Ctrl + V"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "रद्द केलेली कृती पुन्हा आणण्यासाठी (Redo) कोणती शॉर्टकट की वापरतात?",
+                "opts": [
+                        "Ctrl + Y",
+                        "Ctrl + Z",
+                        "Ctrl + C",
+                        "Ctrl + S"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Paint मध्ये चित्राचा रंग कॉपी करण्यासाठी कोणते टूल वापरतात?",
+                "opts": [
+                        "Color Picker (ड्रॉपर)",
+                        "Eraser",
+                        "Magnifier",
+                        "Pencil"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Paint मध्ये ब्रशचे किती प्रकार (Brushes) उपलब्ध असतात?",
+                "opts": [
+                        "वेगवेगळे अनेक (Calligraphy, Airbrush इ.)",
+                        "फक्त १",
+                        "फक्त २",
+                        "काहीही नाही"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Paint मध्ये चित्र कापून दुसऱ्या जागी नेण्यासाठी कोणती की वापरतात?",
+                "opts": [
+                        "Cut (Ctrl + X) & Paste (Ctrl + V)",
+                        "Copy & Delete",
+                        "Save & Print",
+                        "Undo & Redo"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "वर्डपॅडमधील फाईलचे डिफॉल्ट एक्सटेंशन काय असते?",
+                "opts": [
+                        ".rtf (Rich Text Format)",
+                        ".bmp",
+                        ".mp3",
+                        ".jpg"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "वर्डपॅडमध्ये संपूर्ण मजकूर एकाच वेळी निवडण्यासाठी (Select All) कोणती की वापरतात?",
+                "opts": [
+                        "Ctrl + A",
+                        "Ctrl + B",
+                        "Ctrl + C",
+                        "Ctrl + Z"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "मजकूर कॉपी (Copy) करण्यासाठी कोणती शॉर्टकट की वापरतात?",
+                "opts": [
+                        "Ctrl + C",
+                        "Ctrl + X",
+                        "Ctrl + V",
+                        "Ctrl + P"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "कॉपी किंवा कट केलेला मजकूर पेस्ट (Paste) करण्यासाठी कोणती की वापरतात?",
+                "opts": [
+                        "Ctrl + V",
+                        "Ctrl + C",
+                        "Ctrl + X",
+                        "Ctrl + S"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "वर्डपॅडमध्ये मजकूर पानाच्या मध्यभागी (Center Align) आणण्यासाठी कोणती की वापरतात?",
+                "opts": [
+                        "Ctrl + E",
+                        "Ctrl + L",
+                        "Ctrl + R",
+                        "Ctrl + J"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "वर्डपॅडमध्ये मजकूर डाव्या बाजूला (Left Align) ठेवण्यासाठी कोणती की वापरतात?",
+                "opts": [
+                        "Ctrl + L",
+                        "Ctrl + R",
+                        "Ctrl + E",
+                        "Ctrl + C"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "वर्डपॅडमध्ये मजकूर उजव्या बाजूला (Right Align) ठेवण्यासाठी कोणती की वापरतात?",
+                "opts": [
+                        "Ctrl + R",
+                        "Ctrl + L",
+                        "Ctrl + E",
+                        "Ctrl + J"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "वर्डपॅडमध्ये नवीन रिकामी फाईल उघडण्यासाठी कोणती शॉर्टकट की वापरतात?",
+                "opts": [
+                        "Ctrl + N",
+                        "Ctrl + O",
+                        "Ctrl + S",
+                        "Ctrl + P"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "आधी सेव्ह केलेली फाईल उघडण्यासाठी (Open) कोणती शॉर्टकट की वापरतात?",
+                "opts": [
+                        "Ctrl + O",
+                        "Ctrl + N",
+                        "Ctrl + S",
+                        "Ctrl + X"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "वर्डपॅडमध्ये अक्षरे ठळक (Bold) करण्यासाठी कोणती शॉर्टकट की वापरतात?",
+                "opts": [
+                        "Ctrl + B",
+                        "Ctrl + I",
+                        "Ctrl + U",
+                        "Ctrl + S"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "वर्डपॅडमध्ये अक्षरे तिरकी (Italic) करण्यासाठी कोणती शॉर्टकट की वापरतात?",
+                "opts": [
+                        "Ctrl + I",
+                        "Ctrl + B",
+                        "Ctrl + U",
+                        "Ctrl + P"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "वर्डपॅडमध्ये अक्षरांच्या खाली रेघ (Underline) मारण्यासाठी कोणती शॉर्टकट की वापरतात?",
+                "opts": [
+                        "Ctrl + U",
+                        "Ctrl + I",
+                        "Ctrl + B",
+                        "Ctrl + A"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "वर्डपॅडमध्ये मजकुरात चित्र किंवा तारीख व वेळ (Date and Time) कशातून घालतात?",
+                "opts": [
+                        "Insert Group",
+                        "Clipboard Group",
+                        "Font Group",
+                        "Paragraph Group"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "संगणकाच्या मेमरीचे सर्वात लहान एकक (Smallest unit) कोणते?",
+                "opts": [
+                        "बिट (Bit)",
+                        "बाईट (Byte)",
+                        "किलोबाईट (KB)",
+                        "मेगाबाईट (MB)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "१ बाईट (1 Byte) म्हणजे किती बिट्स (Bits) असतात?",
+                "opts": [
+                        "४ बिट्स",
+                        "८ बिट्स",
+                        "१६ बिट्स",
+                        "१०२४ बिट्स"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "१ किलोबाईट (1 KB) म्हणजे किती बाईट्स असतात?",
+                "opts": [
+                        "१००० बाईट्स",
+                        "१०२४ बाईट्स",
+                        "५१२ बाईट्स",
+                        "१०० बाईट्स"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "१ मेगाबाईट (1 MB) म्हणजे किती किलोबाईट्स (KB)?",
+                "opts": [
+                        "१०२४ KB",
+                        "१००० KB",
+                        "५०० KB",
+                        "२५६ KB"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "१ गिगाबाईट (1 GB) म्हणजे किती मेगाबाईट्स (MB)?",
+                "opts": [
+                        "१०२४ MB",
+                        "१००० MB",
+                        "५१२ MB",
+                        "१०० MB"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "खालीलपैकी कोणता संगणकाचा सर्वात वेगवान प्रकार आहे?",
+                "opts": [
+                        "मायक्रो कॉम्प्युटर",
+                        "मिनी कॉम्प्युटर",
+                        "सुपर कॉम्प्युटर (Super Computer)",
+                        "मेनफ्रेम कॉम्प्युटर"
+                ],
+                "ans": 2
+        },
+        {
+                "q": "CPU चे तीन मुख्य भाग कोणते? (Three main parts of CPU)",
+                "opts": [
+                        "ALU, CU, MU",
+                        "RAM, ROM, UPS",
+                        "Input, Output, Paint",
+                        "Monitor, Mouse, Keyboard"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "CU चे पूर्ण नाव काय आहे? (Full form of CU in CPU)",
+                "opts": [
+                        "Control Unit",
+                        "Central Unit",
+                        "Computer Unit",
+                        "Calculation Unit"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "संगणक फक्त कोणती भाषा समजतो? (Which language does a computer understand?)",
+                "opts": [
+                        "मराठी",
+                        "इंग्रजी",
+                        "बायनरी भाषा (0 आणि 1)",
+                        "हिंदी"
+                ],
+                "ans": 2
+        },
+        {
+                "q": "संगणकात तयार होणाऱ्या चुकीच्या प्रोग्रामला किंवा तांत्रिक दोषाला काय म्हणतात?",
+                "opts": [
+                        "बग (Bug)",
+                        "माऊस (Mouse)",
+                        "डेटा (Data)",
+                        "फाईल्स (Files)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "संगणकाला हानी पोहोचवणाऱ्या प्रोग्रामला काय म्हणतात?",
+                "opts": [
+                        "व्हायरस (Virus)",
+                        "सॉफ्टवेअर (Software)",
+                        "हार्डवेअर (Hardware)",
+                        "पेंट (Paint)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "व्हायरसपासून संगणकाचे संरक्षण करण्यासाठी काय वापरतात?",
+                "opts": [
+                        "अँटीव्हायरस (Antivirus)",
+                        "MS Paint",
+                        "WordPad",
+                        "Calculator"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "विंडोजमध्ये फाईल किंवा फोल्डरचे नाव बदलण्यासाठी कोणती फंक्शन की वापरतात?",
+                "opts": [
+                        "F2",
+                        "F1",
+                        "F5",
+                        "F12"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "संगणकाची स्क्रीन किंवा फोल्डर रिफ्रेश (Refresh) करण्यासाठी कोणती की वापरतात?",
+                "opts": [
+                        "F5",
+                        "F2",
+                        "F1",
+                        "F4"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "प्रोग्राममध्ये मदत (Help) मिळवण्यासाठी कोणती फंक्शन की वापरतात?",
+                "opts": [
+                        "F1",
+                        "F2",
+                        "F5",
+                        "F10"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "चालू असलेला प्रोग्राम किंवा विंडो थेट बंद करण्यासाठी कोणती शॉर्टकट की वापरतात?",
+                "opts": [
+                        "Alt + F4",
+                        "Ctrl + S",
+                        "Ctrl + P",
+                        "Shift + A"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "रिसायकल बिनमध्ये न जाता फाईल कायमची डिलीट करण्यासाठी कोणती की वापरतात?",
+                "opts": [
+                        "Shift + Delete",
+                        "Ctrl + Delete",
+                        "Alt + Delete",
+                        "Delete"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "WWW चे पूर्ण नाव काय आहे? (Full form of WWW)",
+                "opts": [
+                        "World Wide Web",
+                        "World Web Wide",
+                        "Wide World Web",
+                        "Web World Wide"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "ईमेल (Email) चे पूर्ण नाव काय आहे?",
+                "opts": [
+                        "Electronic Mail",
+                        "Easy Mail",
+                        "Electric Message",
+                        "Express Mail"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "गुगल (Google) हे काय आहे? (What is Google?)",
+                "opts": [
+                        "सर्च इंजिन (Search Engine)",
+                        "हार्डवेअर (Hardware)",
+                        "प्रिंटर (Printer)",
+                        "इनपुट डिव्हाईस"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "OCR चे पूर्ण नाव काय आहे? (Full form of OCR)",
+                "opts": [
+                        "Optical Character Recognition",
+                        "Output Computer Reader",
+                        "Open Character Read",
+                        "Optical Color Reader"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MICR चे पूर्ण नाव काय आहे? (जे बँकेतील चेक वाचण्यासाठी वापरतात)",
+                "opts": [
+                        "Magnetic Ink Character Recognition",
+                        "Main Ink Code Reader",
+                        "Machine Input Color Reader",
+                        "Magnetic Input Card Reader"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "कीबोर्डवरील एकाच वेळी वापरल्या जाणाऱ्या Ctrl, Alt आणि Shift कीजना काय म्हणतात?",
+                "opts": [
+                        "मॉडिफायर कीज (Modifier Keys)",
+                        "फंक्शन कीज (Function Keys)",
+                        "अ‍ॅरो कीज (Arrow Keys)",
+                        "नंबर कीज (Number Keys)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "Caps Lock, Num Lock आणि Scroll Lock या कीजना काय म्हणतात?",
+                "opts": [
+                        "टॉगल कीज (Toggle Keys)",
+                        "फंक्शन कीज (Function Keys)",
+                        "मॉडिफायर कीज",
+                        "नेव्हिगेशन कीज"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "DPI चे पूर्ण नाव काय आहे? (जे प्रिंटरची गुणवत्ता मोजते)",
+                "opts": [
+                        "Dots Per Inch",
+                        "Display Per Image",
+                        "Data Per Input",
+                        "Disk Print Info"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "प्रिंटरचा वेग (Speed) कशामध्ये मोजला जातो?",
+                "opts": [
+                        "PPM (Pages Per Minute)",
+                        "GB",
+                        "MB",
+                        "KG"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "खालीलपैकी कोणता नॉन-इम्पॅक्ट प्रिंटर (Non-Impact Printer) आहे?",
+                "opts": [
+                        "लेझर प्रिंटर (Laser Printer)",
+                        "डॉट मॅट्रिक्स प्रिंटर (Dot Matrix)",
+                        "डेझी व्हील प्रिंटर",
+                        "लाईन प्रिंटर"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "डॉट मॅट्रिक्स प्रिंटर हा कोणत्या प्रकारचा प्रिंटर आहे?",
+                "opts": [
+                        "इम्पॅक्ट प्रिंटर (Impact Printer)",
+                        "नॉन-इम्पॅक्ट प्रिंटर",
+                        "थ्री-डी प्रिंटर",
+                        "थर्मल प्रिंटर"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "CRT मॉनिटरचे पूर्ण नाव काय आहे?",
+                "opts": [
+                        "Cathode Ray Tube",
+                        "Color Ray Tube",
+                        "Clear Ray Television",
+                        "Central Ray Tube"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "स्क्रीनवर दिसणाऱ्या एकाच जागेचा फोटो घेण्यासाठी (Screenshot) कोणती की वापरतात?",
+                "opts": [
+                        "Print Screen (PrtSc)",
+                        "Scroll Lock",
+                        "Pause",
+                        "Insert"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "टच स्क्रीन (Touch Screen) हे कोणत्या प्रकारचे डिव्हाईस आहे?",
+                "opts": [
+                        "इनपुट आणि आऊटपूट दोन्ही",
+                        "फक्त इनपुट",
+                        "फक्त आऊटपूट",
+                        "मेमरी"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "स्कॅनरद्वारे कोणती कॉपी तयार होते? (What copy is made by a scanner?)",
+                "opts": [
+                        "सॉफ्ट कॉपी (Digital Copy)",
+                        "हार्ड कॉपी (Hard Copy)",
+                        "ऑडिओ कॉपी",
+                        "काहीच नाही"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "फ्लॅटबेड स्कॅनर हा कोणत्या डिव्हाईसचा प्रकार आहे?",
+                "opts": [
+                        "इनपुट डिव्हाईस (Input)",
+                        "आऊटपूट डिव्हाईस (Output)",
+                        "स्टोरेज",
+                        "नेटवर्क"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "कोणते डिव्हाईस डिजिटल सिग्नलला आवाजात रूपांतरित करते?",
+                "opts": [
+                        "स्पीकर / हेडफोन",
+                        "मायक्रोफोन",
+                        "कीबोर्ड",
+                        "स्कॅनर"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "माऊसला संगणकाला जोडण्यासाठी पूर्वी कोणता पोर्ट वापरला जायचा?",
+                "opts": [
+                        "PS/2 पोर्ट",
+                        "HDMI पोर्ट",
+                        "VGA पोर्ट",
+                        "Audio Jack"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "मॉनिटरला CPU शी जोडण्यासाठी कोणती केबल वापरतात?",
+                "opts": [
+                        "VGA किंवा HDMI केबल",
+                        "पॉवर केबल फक्त",
+                        "ऑडिओ केबल",
+                        "USB माऊस केबल"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "मोठ्या व्यावसायिक कामासाठी नकाशे व इंजिनिअरिंग ड्रॉइंग छापण्यासाठी काय वापरतात?",
+                "opts": [
+                        "प्लॉटर (Plotter)",
+                        "इंकजेट प्रिंटर",
+                        "मायक्रोफोन",
+                        "वेबकॅम"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "ऑप्टिकल माऊसमध्ये तळाशी कोणता लाईट असतो?",
+                "opts": [
+                        "लाल / लेझर लाईट (LED / Laser)",
+                        "बल्ब",
+                        "मेणबत्ती",
+                        "पांढरा काच"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "वायरलेस कीबोर्ड किंवा माऊस कशाच्या मदतीने संगणकाला जोडले जातात?",
+                "opts": [
+                        "ब्लूटूथ किंवा USB रिसीव्हर",
+                        "पाणी",
+                        "VGA केबल",
+                        "प्रिंटर"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "QR कोड (Quick Response Code) वाचण्यासाठी कशाचा वापर होतो?",
+                "opts": [
+                        "कॅमेरा किंवा स्कॅनर",
+                        "प्रिंटर",
+                        "स्पीकर",
+                        "मॉनिटर"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Paint मधील फाईलचे डिफॉल्ट एक्सटेंशन (Windows 10/11) काय असते?",
+                "opts": [
+                        ".png",
+                        ".txt",
+                        ".docx",
+                        ".mp4"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Paint मध्ये काढलेले चित्र डेस्कटॉपचा वॉलपेपर (Desktop Background) म्हणून ठेवता येते का?",
+                "opts": [
+                        "होय, File > Set as desktop background",
+                        "नाही",
+                        "फक्त रंग बदलता येतो",
+                        "फक्त प्रिंट करता येते"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Paint मध्ये चित्राची दिशा बदलण्यासाठी (उदा. 90° फिरवणे) कोणता पर्याय वापरतात?",
+                "opts": [
+                        "Rotate",
+                        "Crop",
+                        "Resize",
+                        "Zoom"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Paint मध्ये चित्राचा फक्त निवडलेला भाग ठेवून बाकीचा भाग कापण्यासाठी काय वापरतात?",
+                "opts": [
+                        "Crop",
+                        "Rotate",
+                        "Eraser",
+                        "Fill"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Paint मध्ये निवडलेल्या चित्राचा आकार कमी-जास्त किंवा तिरका करण्यासाठी काय वापरतात?",
+                "opts": [
+                        "Resize and Skew",
+                        "Crop",
+                        "Rotate",
+                        "Magnifier"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Paint मध्ये रूलर (Ruler) आणि ग्रिडलाईन्स (Gridlines) कोणत्या टॅबमध्ये असतात?",
+                "opts": [
+                        "View Tab",
+                        "Home Tab",
+                        "File Tab",
+                        "Help Tab"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Paint मध्ये रंग उलटे (Invert Colors) करण्यासाठी कोणती शॉर्टकट की वापरतात?",
+                "opts": [
+                        "Ctrl + Shift + I",
+                        "Ctrl + S",
+                        "Ctrl + P",
+                        "Ctrl + Z"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Paint मध्ये पूर्ण स्क्रीनवर (Full Screen) चित्र पाहण्यासाठी कोणती की वापरतात?",
+                "opts": [
+                        "F11",
+                        "F1",
+                        "F5",
+                        "F2"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Paint मध्ये इरेझरचा (Eraser) आकार मोठा करण्यासाठी कोणती की वापरतात?",
+                "opts": [
+                        "Ctrl + '+' (Plus)",
+                        "Ctrl + '-' (Minus)",
+                        "Shift + E",
+                        "Alt + E"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "वर्डपॅडमध्ये दोन्ही बाजूंनी मजकूर सरळ रेषेत (Justify Align) ठेवण्यासाठी कोणती की वापरतात?",
+                "opts": [
+                        "Ctrl + J",
+                        "Ctrl + L",
+                        "Ctrl + R",
+                        "Ctrl + E"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "वर्डपॅडमध्ये एखादा शब्द शोधण्यासाठी (Find) कोणती शॉर्टकट की वापरतात?",
+                "opts": [
+                        "Ctrl + F",
+                        "Ctrl + H",
+                        "Ctrl + G",
+                        "Ctrl + P"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "वर्डपॅडमध्ये एका शब्दाच्या जागी दुसरा शब्द बदलण्यासाठी (Replace) कोणती की वापरतात?",
+                "opts": [
+                        "Ctrl + H",
+                        "Ctrl + F",
+                        "Ctrl + R",
+                        "Ctrl + N"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "वर्डपॅडमध्ये अक्षरांच्या मधून आडवी रेघ (Strikethrough) मारण्याचे चिन्ह काय असते?",
+                "opts": [
+                        "abc (आडवी रेघ असलेले)",
+                        "B",
+                        "I",
+                        "U"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "H₂O मधील '2' खाली लिहिण्यासाठी वर्डपॅडमध्ये कोणता पर्याय वापरतात?",
+                "opts": [
+                        "Subscript (X₂)",
+                        "Superscript (X²)",
+                        "Bold",
+                        "Italic"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "a² मधील '2' वर लिहिण्यासाठी वर्डपॅडमध्ये कोणता पर्याय वापरतात?",
+                "opts": [
+                        "Superscript (X²)",
+                        "Subscript (X₂)",
+                        "Underline",
+                        "Strikethrough"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "वर्डपॅडमध्ये दोन ओळींमधील अंतर (Line Spacing) बदलण्यासाठी कोणता पर्याय वापरतात?",
+                "opts": [
+                        "Line Spacing (Paragraph Group)",
+                        "Font Size",
+                        "Zoom",
+                        "Ruler"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "वर्डपॅडमध्ये मुद्देसूद यादी (Bullets) तयार करण्यासाठी कोणता पर्याय वापरतात?",
+                "opts": [
+                        "Start a list (Paragraph Group)",
+                        "Font Color",
+                        "Text Highlight",
+                        "Insert Picture"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "वर्डपॅडमधील फाईल वेगळ्या नावाने सेव्ह करण्यासाठी कोणती की वापरतात?",
+                "opts": [
+                        "F12 (Save As)",
+                        "F5",
+                        "F2",
+                        "F1"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "वर्डपॅडमध्ये कागदाची बाजू (Portrait / Landscape) बदलण्यासाठी कोठे जातात?",
+                "opts": [
+                        "File > Page Setup",
+                        "Home > Font",
+                        "View > Zoom",
+                        "Insert > Date"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "वर्डपॅडमध्ये शब्दांच्या मागे पिवळा किंवा इतर रंग देण्यासाठी (Highlight) कोणते टूल वापरतात?",
+                "opts": [
+                        "Text Highlight Color",
+                        "Text Color",
+                        "Fill with Color",
+                        "Bold"
+                ],
+                "ans": 0
+        }
+];
 
     let selectedQuestions = [];
     let timerInterval;
@@ -418,7 +2413,12 @@
         document.getElementById("quiz-screen").classList.remove("hidden");
         document.getElementById("student-display").innerText = `${name} | ${sClass}-${division} | ह.क्र. ${rollNo}`;
 
-        const shuffled = [...allQuestions].sort(() => 0.5 - Math.random());
+        // २०० पैकी कोणतेही ३० प्रश्न रँडमली (Randomly) निवडण्यासाठी Fisher-Yates पद्धत
+        const shuffled = [...allQuestions];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
         selectedQuestions = shuffled.slice(0, 30);
 
         const container = document.getElementById("questions-container");
