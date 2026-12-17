@@ -122,6 +122,10 @@
             margin-top: 8px;
         }
         .btn:hover { background-color: #004d40; }
+        .btn:disabled {
+            background-color: #9e9e9e;
+            cursor: not-allowed;
+        }
         .btn-print { background-color: #1565c0; }
         .btn-print:hover { background-color: #0d47a1; }
         .btn-restart { background-color: #558b2f; }
@@ -133,12 +137,21 @@
             border-left: 5px solid #00796b;
             margin-bottom: 20px;
             border-radius: 8px;
+            transition: 0.3s;
+        }
+        .question-card.unanswered {
+            border-left: 5px solid #c62828;
+            background: #ffebee;
         }
         .q-text {
             font-weight: bold;
             font-size: 17px;
             margin-bottom: 12px;
             color: #1b5e20;
+        }
+        .mandatory-star {
+            color: #c62828;
+            font-weight: bold;
         }
         .option {
             display: block;
@@ -151,7 +164,6 @@
         }
         .option:hover { background: #e0f2f1; }
 
-        /* आकर्षक गुणपत्रक (Marksheet) डिझाइन */
         .marksheet {
             border: 6px double #00695c;
             border-radius: 12px;
@@ -233,7 +245,6 @@
             font-weight: bold;
         }
 
-        /* प्रिंट करताना फक्त गुणपत्रक व्यवस्थित यावे म्हणून */
         @media print {
             body { background: #fff; padding: 0; }
             .container { box-shadow: none; padding: 0; max-width: 100%; }
@@ -245,17 +256,14 @@
 <body>
 
 <div class="container">
-    <!-- मुख्य हेडर (लॉगिन व प्रश्न स्क्रीनसाठी) -->
     <div class="header-box" id="main-header">
-        <!-- तुमच्या लोगोच्या फाईलचे नाव logo.png ठेवा -->
         <img src="logo.png" alt="शाळेचा लोगो" class="school-logo" onerror="this.style.display='none'">
         <div class="org-name">संस्कृति संवर्धन मंडळ</div>
         <h1 class="school-name">श्री छत्रपती शिवाजी ज्युनिअर बेसिक स्कूल, सगरोळी</h1>
         <div class="exam-title">संगणक ऑनलाइन परीक्षा डिसेंबर २०२६</div>
-        <div class="subtitle">एकूण गुण: ३० | वेळ: ६० मिनिटे (१ तास) | प्रति प्रश्न: १ गुण</div>
+        <div class="subtitle">एकूण गुण: ३० | वेळ: ६० मिनिटे (१ तास) | सर्व प्रश्न अनिवार्य आहेत | प्रत्येक विद्यार्थ्याला एकदाच परीक्षा देता येईल</div>
     </div>
 
-    <!-- लॉगिन स्क्रीन -->
     <div id="start-screen">
         <label for="studentName">विद्यार्थ्याचे पूर्ण नाव (Student Name):</label>
         <input type="text" id="studentName" placeholder="येथे तुमचे पूर्ण नाव लिहा (उदा. स्वत: चे नाव वडिलांचे नाव आडनाव)" required>
@@ -284,17 +292,15 @@
         <button class="btn" onclick="startExam()">परीक्षा सुरू करा (Start Exam)</button>
     </div>
 
-    <!-- प्रश्न स्क्रीन -->
     <div id="quiz-screen" class="hidden">
         <div class="timer-bar" id="timer-bar">
             <span id="student-display"></span>
             <span id="timer-display">वेळ शिल्लक: 60:00</span>
         </div>
         <div id="questions-container"></div>
-        <button class="btn" onclick="submitExam()">परीक्षा सबमिट करा (Submit Exam)</button>
+        <button class="btn" onclick="submitExam(false)">परीक्षा सबमिट करा (Submit Exam)</button>
     </div>
 
-    <!-- आकर्षक गुणपत्रक स्क्रीन -->
     <div id="result-screen" class="hidden">
         <div class="marksheet">
             <img src="logo.png" alt="शाळेचा लोगो" class="school-logo" onerror="this.style.display='none'">
@@ -324,7 +330,7 @@
                     <td id="ms-score" style="font-weight: bold; color: #004d40;"></td>
                 </tr>
                 <tr>
-                    <th>चुकीची / न सोडवलेली उत्तरे</th>
+                    <th>चुकीची उत्तरे</th>
                     <td id="ms-wrong"></td>
                 </tr>
                 <tr>
@@ -347,7 +353,7 @@
 
         <div class="btn-group">
             <button class="btn btn-print" onclick="window.print()">गुणपत्रक प्रिंट / PDF सेव्ह करा</button>
-            <button class="btn btn-restart" onclick="location.reload()">पुन्हा परीक्षा द्या</button>
+            <button class="btn btn-restart" onclick="location.reload()">बाहेर पडा (मुख्य पृष्ठ)</button>
         </div>
     </div>
 
@@ -355,7 +361,6 @@
 </div>
 
 <script>
-    // तुमची Google Apps Script Web App URL
     const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbyUKGdBTeAEOsBpUfgnt9AnFhcb76WoC2R66Sa-WBEn78cXBhdAOuWQZqmLHiWe2n4D/exec";
 
     // येथे तुम्ही तुमचे सर्व २०० प्रश्न जोडू शकता (नमुन्यासाठी ५ प्रश्न दिले आहेत)
@@ -372,14 +377,47 @@
     let timeRemaining = 60 * 60; // 1 तास = 3600 सेकंद
     let examSubmitted = false;
 
-    function startExam() {
-        const name = document.getElementById("studentName").value.trim();
+    function getStudentKey(name, sClass, division) {
+        return `scsjbs_exam_${name.toLowerCase().replace(/\s+/g, '_')}_${sClass}_${division}`;
+    }
+
+    async function startExam() {
+        const name = document.getElementById("studentName").value.trim().replace(/\s+/g, " ");
         const sClass = document.getElementById("studentClass").value;
         const division = document.getElementById("studentDivision").value;
 
-        if (!name) { alert("विद्यार्थ्याचे पूर्ण नाव"); return; }
-        if (!sClass) { alert("वर्ग निवडा!"); return; }
-        if (!division) { alert("तुकडी (A, B, C किंवा D) निवडा!"); return; }
+        if (!name) { alert("कृपया विद्यार्थ्याचे पूर्ण नाव टाका!"); return; }
+        if (!sClass) { alert("कृपया वर्ग निवडा!"); return; }
+        if (!division) { alert("कृपया तुकडी (A, B, C किंवा D) निवडा!"); return; }
+
+        const startBtn = document.querySelector("#start-screen .btn");
+        startBtn.disabled = true;
+        startBtn.innerText = "तपासत आहे, कृपया थांबा...";
+
+        try {
+            const checkUrl = `${GOOGLE_SHEET_URL}?name=${encodeURIComponent(name)}&studentClass=${encodeURIComponent(sClass)}&division=${encodeURIComponent(division)}`;
+            const response = await fetch(checkUrl);
+            const result = await response.json();
+
+            if (result.exists) {
+                alert(`${name} (${sClass} - तुकडी ${division}), तुम्ही ही परीक्षा यापूर्वीच दिली आहे! कोणत्याही डिव्हाईसवरून पुन्हा परीक्षा देता येत नाही.`);
+                startBtn.disabled = false;
+                startBtn.innerText = "परीक्षा सुरू करा (Start Exam)";
+                return;
+            }
+        } catch (err) {
+            console.error("Check Error:", err);
+            const studentKey = getStudentKey(name, sClass, division);
+            if (localStorage.getItem(studentKey) === "completed") {
+                alert(`${name} (${sClass} - तुकडी ${division}), तुम्ही ही परीक्षा यापूर्वीच दिली आहे!`);
+                startBtn.disabled = false;
+                startBtn.innerText = "परीक्षा सुरू करा (Start Exam)";
+                return;
+            }
+        }
+
+        startBtn.disabled = false;
+        startBtn.innerText = "परीक्षा सुरू करा (Start Exam)";
 
         document.getElementById("start-screen").classList.add("hidden");
         document.getElementById("quiz-screen").classList.remove("hidden");
@@ -391,11 +429,11 @@
         const container = document.getElementById("questions-container");
         container.innerHTML = "";
         selectedQuestions.forEach((item, index) => {
-            let html = `<div class="question-card">
-                <div class="q-text">${index + 1}. ${item.q}</div>`;
+            let html = `<div class="question-card" id="q-card-${index}">
+                <div class="q-text">${index + 1}. ${item.q} <span class="mandatory-star">*</span></div>`;
             item.opts.forEach((opt, i) => {
                 html += `<label class="option">
-                    <input type="radio" name="q${index}" value="${i}"> ${opt}
+                    <input type="radio" name="q${index}" value="${i}" onchange="clearHighlight(${index})"> ${opt}
                 </label>`;
             });
             html += `</div>`;
@@ -403,6 +441,11 @@
         });
 
         startTimer();
+    }
+
+    function clearHighlight(index) {
+        const card = document.getElementById(`q-card-${index}`);
+        if (card) card.classList.remove("unanswered");
     }
 
     function startTimer() {
@@ -423,14 +466,39 @@
                 clearInterval(timerInterval);
                 if (!examSubmitted) {
                     alert("तुमचा १ तासाचा वेळ संपला आहे! तुमची परीक्षा आपोआप सबमिट होत आहे.");
-                    submitExam();
+                    submitExam(true);
                 }
             }
         }, 1000);
     }
 
-    function submitExam() {
+    function submitExam(isAutoSubmit = false) {
         if (examSubmitted) return;
+
+        if (!isAutoSubmit) {
+            let firstUnansweredIndex = -1;
+            let unansweredCount = 0;
+
+            selectedQuestions.forEach((item, index) => {
+                const selected = document.querySelector(`input[name="q${index}"]:checked`);
+                const card = document.getElementById(`q-card-${index}`);
+                if (!selected) {
+                    unansweredCount++;
+                    card.classList.add("unanswered");
+                    if (firstUnansweredIndex === -1) firstUnansweredIndex = index;
+                } else {
+                    card.classList.remove("unanswered");
+                }
+            });
+
+            if (unansweredCount > 0) {
+                alert(`सर्व प्रश्न सोडवणे अनिवार्य आहे! तुमचे अजून ${unansweredCount} प्रश्न सोडवायचे बाकी आहेत.`);
+                const firstCard = document.getElementById(`q-card-${firstUnansweredIndex}`);
+                firstCard.scrollIntoView({ behavior: "smooth", block: "center" });
+                return;
+            }
+        }
+
         examSubmitted = true;
         clearInterval(timerInterval);
 
@@ -445,7 +513,7 @@
         const total = selectedQuestions.length;
         const wrong = total - score;
         const percent = ((score / total) * 100).toFixed(2);
-        const passingMarks = Math.ceil(total * 0.35); // 30 साठी किमान 11 गुण
+        const passingMarks = Math.ceil(total * 0.35);
 
         let grade = "D (सुधारणा आवश्यक)";
         if (percent >= 85) grade = "A+ (अतिउत्कृष्ट)";
@@ -453,10 +521,12 @@
         else if (percent >= 55) grade = "B (चांगले)";
         else if (percent >= 35) grade = "C (समाधानकारक)";
 
-        const name = document.getElementById("studentName").value.trim();
+        const name = document.getElementById("studentName").value.trim().replace(/\s+/g, " ");
         const sClass = document.getElementById("studentClass").value;
         const division = document.getElementById("studentDivision").value;
         const today = new Date().toLocaleDateString('mr-IN');
+
+        localStorage.setItem(getStudentKey(name, sClass, division), "completed");
 
         document.getElementById("main-header").classList.add("hidden");
         document.getElementById("quiz-screen").classList.add("hidden");
@@ -483,7 +553,6 @@
             statusEl.innerText = "निकाल: अनुत्तीर्ण (FAIL) — पुन्हा सराव करून प्रयत्न करा!";
         }
 
-        // निकाल Google Sheet मध्ये सेव्ह करण्यासाठी
         fetch(GOOGLE_SHEET_URL, {
             method: "POST",
             mode: "no-cors",
