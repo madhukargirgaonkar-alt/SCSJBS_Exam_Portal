@@ -435,7 +435,7 @@
         }
         .hidden { display: none; }
         .footer {
-            text-align: right;
+            text-align: center;
             margin-top: 26px;
             padding-top: 12px;
             border-top: 1px solid #e2e8f0;
@@ -603,23 +603,24 @@
             <span class="meta-badge">🎯 एकूण गुण: ३०</span>
             <span class="meta-badge">⏱️ वेळ: ६० मिनिटे</span>
             <span class="meta-badge">✅ सर्व प्रश्न अनिवार्य</span>
-          </div>
+            <span class="meta-badge">🔒 एकदाच परीक्षा</span>
+        </div>
     </div>
 
     <div id="start-screen">
         <label for="studentName">विद्यार्थ्याचे पूर्ण नाव (Student Name):</label>
         <input type="text" id="studentName" placeholder="येथे तुमचे पूर्ण नाव लिहा (उदा. स्वतःचे नाव वडिलांचे नाव आडनाव)" required>
 
-        <label for="studentClass">वर्ग (Class):</label>
+        <label for="studentClass">वर्ग निवडा (Select Class):</label>
         <select id="studentClass">
-            <option value="">-- वर्ग  --</option>
+            <option value="">-- वर्ग निवडा --</option>
             <option value="Class 3">Class 3</option>
             <option value="Class 4">Class 4</option>
         </select>
 
-        <label for="studentDivision">तुकडी (Division):</label>
+        <label for="studentDivision">तुकडी निवडा (Division):</label>
         <select id="studentDivision">
-            <option value="">-- तुकडी --</option>
+            <option value="">-- तुकडी निवडा --</option>
             <option value="A">अ (A)</option>
             <option value="B">ब (B)</option>
             <option value="C">क (C)</option>
@@ -712,7 +713,7 @@
         </div>
     </div>
 
-    <div class="footer">Created by Madhukar Girgaonkar</div>
+    <div class="footer">Created by Madhukar M. Girgaonkar</div>
 </div>
 
 <script>
@@ -2897,7 +2898,7 @@
             const seconds = timeRemaining % 60;
             timerDisplay.innerText = `वेळ शिल्लक: ${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
 
-            if (timeRemaining <= 300) {
+            if (timeRemaining <= 600) {
                 timerBar.classList.add("timer-warning");
             }
 
